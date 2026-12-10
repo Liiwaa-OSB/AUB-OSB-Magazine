@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>The Gulf Should Resist the Global Race to Weaken Bank Capital Rules</title>
+
+    <!-- Shared: brand tokens, base, header (menu), footer -->
+    <link rel="stylesheet" href="../css/main.css">
+
+    <!-- Article-specific styles. Accent yellow #fcb216 is used ONLY as small dashes on images. -->
+    <style>
+        /* =====================================================================
+       TABLE OF CONTENTS (article styles)
+       1. Article tokens + images            <-- edit these first
+       2. Article intro
+       3. Cover carousel (yellow dash)
+       4. Article layout (sidebar + text)
+       5. Sidebar (references)
+       6. Article text (text chunks)
+       7. Image break (yellow dash)
+       8. Related articles (white)
+       9. Responsive
+       ===================================================================== */
+
+
+        /* ---------- 1. ARTICLE TOKENS + IMAGES ---------- */
+        :root {
+            --color-accent: #fcb216;
+            /* used ONLY for the dashes on images */
+            --color-ink: #1c1c22;
+            /* neutral ink for rules, links, controls */
+
+            --line-height-paragraph: 1.55;
+            --font-size-title: clamp(2.1rem, 4.6vw, 3.25rem);
+            --font-size-sidebar: 0.85rem;
+
+            --sidebar-width: 300px;
+            --layout-column-gap: 3rem;
+            --article-box-padding: 2rem;
+            --paragraph-spacing: 1.15rem;
+
+            --dash-width: 220px;
+            --dash-height: 8px;
+
+            /* Carousel + image-break images (paths relative to this page) */
+            --banner-image-1: url("images/AUB-OSB-The-Readers-Dialogue-Global-Race-Banner-1.jpg");
+            --banner-image-2: url("images/AUB-OSB-The-Readers-Dialogue-Global-Race-Banner-2.jpg");
+            --banner-image-3: url("images/AUB-OSB-The-Readers-Dialogue-Global-Race-Banner-3.jpg");
+            --image-break: var(--banner-image-3);
+
+            /* Related-article placeholders (neutral): replace with url("your-image.jpg") */
+            --placeholder-image-1: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23c9ccd6'/%3E%3Cstop offset='1' stop-color='%238b8fa0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='160' height='100' fill='url(%23a)'/%3E%3Crect x='20' y='55' width='120' height='8' fill='%233e3e4a'/%3E%3Ccircle cx='55' cy='38' r='11' fill='%23f4f4f8'/%3E%3Ccircle cx='105' cy='38' r='11' fill='%23e3e3ea'/%3E%3C/svg%3E");
+            --placeholder-image-2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100'%3E%3Crect width='160' height='100' fill='%23252530'/%3E%3Crect x='14' y='60' width='22' height='30' fill='%238b8fa0'/%3E%3Crect x='44' y='42' width='22' height='48' fill='%23a9adbb'/%3E%3Crect x='74' y='28' width='22' height='62' fill='%23c9ccd6'/%3E%3Crect x='104' y='14' width='22' height='76' fill='%23f4f4f8'/%3E%3C/svg%3E");
+            --placeholder-image-3: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100'%3E%3Crect width='160' height='100' fill='%23f4f4f8'/%3E%3Ccircle cx='110' cy='40' r='38' fill='%238b8fa0'/%3E%3Ccircle cx='80' cy='60' r='38' fill='%233e3e4a' fill-opacity='.85'/%3E%3Crect x='14' y='76' width='60' height='4' fill='%233e3e4a'/%3E%3Crect x='14' y='84' width='40' height='4' fill='%233e3e4a'/%3E%3C/svg%3E");
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-ink: #f4f4f8;
+            }
+        }
+
+        main a:focus-visible,
+        .carousel button:focus-visible,
+        .related-articles a:focus-visible {
+            outline: 3px solid var(--color-ink);
+            outline-offset: 3px;
+        }
+
+
+        /* ---------- 2. ARTICLE INTRO ---------- */
+        .article-intro {
+            padding-top: 4rem;
+            padding-bottom: 2.5rem;
+        }
+
+        .article-intro__category {
+            margin: 0 0 1rem;
+            color: var(--color-primary);
+            /* brand burgundy, per brief */
+            font-weight: 500;
+        }
+
+        .article-intro__title {
+            max-width: 22ch;
+            margin: 0 0 2rem;
+            font-size: var(--font-size-title);
+            font-weight: 700;
+            line-height: 1.08;
+            letter-spacing: -0.02em;
+            color: var(--color-heading);
+        }
+
+        .article-intro__meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .article-intro__meta b {
+            color: var(--color-heading);
+            font-weight: 500;
+        }
+
+
+        /* ---------- 3. COVER CAROUSEL (yellow dash) ---------- */
+        .carousel {
+            position: relative;
+            overflow: hidden;
+            height: clamp(240px, 34vw, 440px);
+            background: #0f0f14;
+        }
+
+        /* Yellow dash on the top-left edge of the image */
+        .carousel::before {
+            content: "";
+            position: absolute;
+            z-index: 2;
+            top: 0;
+            left: 0;
+            width: min(var(--dash-width), 35%);
+            height: var(--dash-height);
+            background: var(--color-accent);
+        }
+
+        .carousel__track {
+            display: flex;
+            height: 100%;
+            transition: transform 0.8s var(--ease-signature);
+        }
+
+        .carousel__slide {
+            position: relative;
+            flex: 0 0 100%;
+            background-image: var(--slide-image);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .carousel__button {
+            position: absolute;
+            top: 50%;
+            width: 44px;
+            height: 44px;
+            margin-top: -22px;
+            border: 0;
+            border-radius: var(--radius-pill);
+            background: rgba(255, 255, 255, 0.85);
+            color: #1c1c22;
+            font-size: 1.5rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: background 0.4s var(--ease-signature);
+        }
+
+        .carousel__button:hover,
+        .carousel__button:focus-visible {
+            background: #fff;
+        }
+
+        .carousel__button--previous {
+            left: 1rem;
+        }
+
+        .carousel__button--next {
+            right: 1rem;
+        }
+
+        .carousel__dots {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .carousel__dot {
+            width: 10px;
+            height: 10px;
+            padding: 0;
+            border: 0;
+            border-radius: var(--radius-pill);
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+        }
+
+        .carousel__dot[aria-current="true"] {
+            background: #fff;
+        }
+
+
+        /* ---------- 4. ARTICLE LAYOUT (sidebar + text) ---------- */
+        .article-section {
+            padding-bottom: 4rem;
+        }
+
+        .article-layout {
+            display: grid;
+            grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+            gap: var(--layout-column-gap);
+            padding: 3.5rem var(--article-box-padding) 4rem;
+            background: var(--color-page-background);
+        }
+
+
+        /* ---------- 5. SIDEBAR (references) ---------- */
+        .article-sidebar {
+            position: sticky;
+            top: 118px;
+            align-self: start;
+            max-height: calc(100vh - 140px);
+            overflow-y: auto;
+            padding-right: 1.5rem;
+            border-right: 1px solid var(--color-border);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            font-size: var(--font-size-sidebar);
+            line-height: 1.5;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(62, 62, 74, 0.35) transparent;
+        }
+
+        .article-sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .article-sidebar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .article-sidebar::-webkit-scrollbar-thumb {
+            background: rgba(62, 62, 74, 0.3);
+            border-radius: var(--radius-pill);
+        }
+
+        .sidebar-section__title {
+            margin: 0 0 0.6rem;
+            font-size: inherit;
+            font-weight: 700;
+            color: var(--color-heading);
+        }
+
+        .sidebar-section ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .sidebar-section li {
+            margin-bottom: 0.75rem;
+            overflow-wrap: anywhere;
+        }
+
+        .sidebar-section li:last-child {
+            margin-bottom: 0;
+        }
+
+        .sidebar-section a {
+            color: var(--color-ink);
+            text-decoration-thickness: 1px;
+            text-underline-offset: 2px;
+        }
+
+
+        /* ---------- 6. ARTICLE TEXT (text chunks) ---------- */
+        .article-body p {
+            margin: 0 0 var(--paragraph-spacing);
+        }
+
+        .article-body>.text-chunk:first-child p:first-child {
+            color: var(--color-heading);
+        }
+
+        /* Text chunk = a group of paragraphs in a single column, separated by a thin line */
+        .text-chunk {
+            column-count: 1;
+            max-width: 46rem;
+            /* single column with a comfortable reading width */
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .text-chunk:first-child {
+            margin-top: 0;
+            padding-top: 0;
+            border-top: 0;
+        }
+
+        .text-chunk p {
+            orphans: 2;
+            widows: 2;
+        }
+
+        .text-chunk p:last-child {
+            margin-bottom: 0;
+        }
+
+
+        /* ---------- 7. IMAGE BREAK (yellow dash) ---------- */
+        /* Bleeds to the right edge of the white article box */
+        .image-break {
+            position: relative;
+            height: clamp(220px, 30vw, 380px);
+            margin: 2.5rem calc(var(--article-box-padding) * -1) 0 0;
+            background-color: #0f0f14;
+            background-image: var(--image-break);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .image-break::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: min(var(--dash-width), 35%);
+            height: var(--dash-height);
+            background: var(--color-accent);
+        }
+
+        .image-break+.text-chunk {
+            border-top: 0;
+        }
+
+
+        /* ---------- 8. RELATED ARTICLES (white background) ---------- */
+        .related-articles {
+            /* fixed light colors so the section stays white in dark mode too */
+            --color-heading: #0f0f14;
+            --color-text: #3e3e4a;
+            --color-page-background: #ffffff;
+            --color-border: #e3e3ea;
+            padding: 4rem 0 5rem;
+            background: #ffffff;
+            color: var(--color-text);
+        }
+
+        .related-articles__title {
+            margin: 0 0 1.5rem;
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--color-primary);
+            /* brand burgundy, per brief */
+        }
+
+        .related-articles__grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .article-card {
+            display: block;
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-medium);
+            background: var(--color-page-background);
+            color: inherit;
+            text-decoration: none;
+            transition: transform 0.6s var(--ease-signature), box-shadow 0.6s var(--ease-signature);
+        }
+
+        .article-card:hover,
+        .article-card:focus-visible {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-glass);
+        }
+
+        .article-card__image {
+            aspect-ratio: 16 / 10;
+            background-size: cover;
+            background-position: center;
+            background-image: var(--card-image);
+        }
+
+        .article-card__content {
+            padding: 1.25rem;
+        }
+
+        .article-card__category {
+            color: var(--color-primary);
+            /* brand burgundy, per brief */
+            font-weight: 500;
+        }
+
+        .article-card__title {
+            margin: 0.25rem 0 0.5rem;
+            font-size: 1rem;
+            font-weight: 700;
+            line-height: 1.4;
+            color: var(--color-heading);
+        }
+
+        .article-card__excerpt {
+            margin: 0;
+            line-height: 1.5;
+        }
+
+
+        /* ---------- 9. RESPONSIVE ---------- */
+        @media (max-width: 980px) {
+            .article-layout {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .article-sidebar {
+                position: static;
+                order: 2;
+                max-height: none;
+                margin-top: 3rem;
+                padding: 2rem 0 0;
+                border-right: 0;
+                border-top: 1px solid var(--color-border);
+            }
+
+            .image-break {
+                margin-left: calc(var(--article-box-padding) * -1);
+            }
+        }
+
+        @media (max-width: 860px) {
+            :root {
+                --article-box-padding: 1.25rem;
+            }
+
+            .related-articles__grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============ SITE HEADER ============ -->
+    <header>
+        <div class="bar">
+            <a href="#"><img src="https://liiwaa-osb.github.io/AUB-OSB-CMS/images/logos/AUB+OSB-Merged-Logo-white.png"
+                    alt="AUB Olayan School of Business"></a>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false"
+                aria-controls="main-menu"><span></span><span></span><span></span></button>
+            <nav id="main-menu" aria-label="Main">
+                <a href="#" class="cur">Home</a>
+                <a href="#">Contact Us</a>
+            </nav>
+        </div>
+        <div class="reading-progress"><span class="reading-progress__bar" id="reading-progress-bar"></span></div>
+    </header>
+
+    <!-- ============ ARTICLE INTRO ============ -->
+    <section class="container article-intro">
+        <p class="article-intro__category">Banking · Regulation</p>
+        <h1 class="article-intro__title">The Gulf Should Resist the Global Race to Weaken Bank Capital Rules</h1>
+        <div class="article-intro__meta">
+            <span>By <b>Hussein Chokr</b></span>
+            <span><b>Knowledge to Policy Expert</b></span>
+        </div>
+    </section>
+
+    <!-- Image carousel (3 images) -->
+    <div class="container article-cover">
+        <div class="carousel" id="carousel" aria-roledescription="carousel" aria-label="Article images">
+            <div class="carousel__track" id="carousel-track">
+                <div class="carousel__slide" style="--slide-image: var(--banner-image-1)" role="group"
+                    aria-label="Image 1 of 3"></div>
+                <div class="carousel__slide" style="--slide-image: var(--banner-image-2)" role="group"
+                    aria-label="Image 2 of 3"></div>
+                <div class="carousel__slide" style="--slide-image: var(--banner-image-3)" role="group"
+                    aria-label="Image 3 of 3"></div>
+            </div>
+            <button class="carousel__button carousel__button--previous" id="carousel-previous"
+                aria-label="Previous image">&#8249;</button>
+            <button class="carousel__button carousel__button--next" id="carousel-next"
+                aria-label="Next image">&#8250;</button>
+            <div class="carousel__dots" id="carousel-dots"><button class="carousel__dot"
+                    aria-label="Go to image 1"></button><button class="carousel__dot"
+                    aria-label="Go to image 2"></button><button class="carousel__dot"
+                    aria-label="Go to image 3"></button></div>
+        </div>
+    </div>
+
+    <!-- ============ ARTICLE: SIDEBAR + TEXT ============ -->
+    <section class="container article-section">
+        <div class="article-layout" id="article-layout">
+
+            <aside class="article-sidebar" aria-label="References">
+                <div class="sidebar-section">
+                    <h4 class="sidebar-section__title">References</h4>
+                    <ul>
+                        <li>European Commission. (2026, June 4). <em>Commission adopts temporary adjustments to Basel
+                                III market risk rules to safeguard EU banks’ competitiveness.</em> Directorate-General
+                            for Financial Stability, Financial Services and Capital Markets Union. <a
+                                href="https://finance.ec.europa.eu/news/commission-adopts-temporary-adjustments-basel-iii-market-risk-rules-safeguard-eu-banks-2026-06-04_en"
+                                target="_blank" rel="noopener">European Commission source</a></li>
+                        <li>Federal Deposit Insurance Corporation, Federal Reserve Board, &amp; Office of the
+                            Comptroller of the Currency. (2026, March 19). <em>Agencies request comment on proposals to
+                                modernize the regulatory capital framework and maintain the strength of the banking
+                                system.</em> Board of Governors of the Federal Reserve System. <a
+                                href="https://www.federalreserve.gov/newsevents/pressreleases/bcreg20260319a.htm"
+                                target="_blank" rel="noopener">Federal Reserve source</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <main>
+                <article class="article-body">
+
+                    <div class="text-chunk">
+                        <p>Changes are intended to address the anomaly whereby domestic UK banks face higher leverage
+                            ratio requirements than many of their international competitors; and even some UK banks with
+                            substantial overseas operations. That was how Andrew Bailey, Governor of the Bank of
+                            England, justified the central bank's recent proposal to ease key capital requirements for
+                            British banks.</p>
+                        <p>Although this appears to be a country-specific technical correction to bank regulations, this
+                            represents one piece of a larger worldwide trend unfolding at all major financial centers.
+                            In fact, it is gradually increasing de-regulation of minimum required bank capital
+                            introduced under Basel III as a result of the global financial crises of 2008.</p>
+                    </div>
+
+                    <div class="text-chunk">
+                        <p>In March 2026, the Board of Governors of the Federal Reserve System voted to reduce
+                            additional capital charges for the largest U.S. banks while softening elements of Basel III
+                            Endgame framework (Federal Deposit Insurance Corporation, Federal Reserve Board, &amp;
+                            Office of the Comptroller of the Currency, 2026). Shortly after, in June 2026, the European
+                            Commission introduced temporary, targeted adjustments to the EU implementation of the
+                            Fundamental Review of the Trading Book, the Basel III market-risk capital framework. These
+                            adjustments are scheduled to apply from 1 January 2027 for a period of three years, with the
+                            stated aim of preserving a level playing field for European banks vis-à-vis international
+                            competitors (European Commission, 2026). This decision reflects concern among European
+                            regulators that if European banks were subject to stricter regulations than their American
+                            and British counterparts, their competitive position could suffer.</p>
+                        <p>Looked at on individual basis, each of these decisions could be supported on a national
+                            basis; however, if looked at collectively, they suggest that governments are increasingly
+                            considering banking regulation as competition tools in the global economy.</p>
+                    </div>
+
+                    <div class="text-chunk">
+                        <p>In an increasingly turmoiled geopolitical world order, this competition is becoming with more
+                            severe consequences. The real danger is that finance is deeply interconnected across
+                            borders, while banking is not considered ordinary localized business, it is a global one.
+                            History has demonstrated that financial crises do not stay within national borders; looking
+                            at the Great Depression until reaching the crisis of 2008, almost all financial crises
+                            started at major financial centers have rapidly impacted other countries' financial and
+                            banking systems – including those in emerging markets.</p>
+                        <p>Current regulatory easements are not threatening the stability of the Gulf’s banking systems,
+                            particularly given that these systems are well-capitalized and that the region’s financial
+                            system is significantly smaller than those of the U.S., U.K., and E.U. However, if this
+                            deregulatory competition rapidly augmented, it will put pressure on Gulf regulators to
+                            respond with similar action, not because the banking systems of Gulf countries require lower
+                            capital standards, but because if they might start losing regional and international
+                            business to competitors functioning under smoother regulatory requirements.</p>
+                    </div>
+
+                    <div class="text-chunk">
+                        <p>This would be a poor choice.</p>
+                        <p>It should not be the goal of the Gulf to match Western deregulation. It should be to match
+                            competitive advantage.</p>
+                        <p>These are two distinct objectives. Matching competitiveness seeks to ensure that Gulf banks
+                            are able to compete in the global marketplace while maintaining the financial strength which
+                            has become one of their most valuable strategic assets. Matching deregulation requires the
+                            reduction of capital requirements because the others did it.</p>
+                        <p>Therefore, any Gulf policymaker who considers competitiveness should consider it selectively,
+                            and any regulatory changes should be responsive to the nature of Gulf economies and not
+                            represent a copycat of policies developed specifically for New York or London.</p>
+                    </div>
+
+                    <!-- Image break (decorative) with the yellow dash: set --image-break in the tokens -->
+                    <div class="image-break" role="presentation"></div>
+
+                    <div class="text-chunk">
+                        <p>This is important because Gulf economies are exposed to structural risks bounded to the Gulf
+                            context. These include heavy exposure to oil price cycles, real estate cycles, geopolitical
+                            risks, state-led megaprojects, and U.S. dollar liquidity accessibility. This represents a
+                            deep reason to be very cautious, rather than broadly loosening liquidity requirements,
+                            commercial real estate risk requirements, or core Common Equity Tier 1 (CET1) capital
+                            requirements.</p>
+                        <p>The Gulf should not ignore the competitiveness cost of stronger capital. Higher buffers can
+                            raise banks’ relative cost of capital and make some lending less price-competitive. But the
+                            strategic question is not whether resilience is costly; it is whether the cost of resilience
+                            is lower than the cost of fragility when the next oil, dollar-liquidity, real estate, or
+                            geopolitical shock arrives.</p>
+                    </div>
+
+                    <div class="text-chunk">
+                        <p>Think of this contextualized possible scenario. Oil prices drop sharply for a prolonged time,
+                            and governments cut spending. That means cashflow for contractors who work on
+                            government-funded construction projects begins to tighten. This will lead many companies to
+                            delay or default loan payments. Banks end up with large numbers of non-performing loans. If
+                            capital buffers were already weakened to ensure competitiveness, banks won’t be able to
+                            absorb the losses. As such, a bank slowdown can also magnify the initial negative impact on
+                            the economy, potentially leading to a financial crisis. The same scenario could happen in
+                            cases of rising geopolitical conflicts or increasing stress in the global dollar market.</p>
+                        <p>This is exactly why matching Western deregulatory reforms would be a strategic fault for the
+                            Gulf countries.</p>
+                    </div>
+
+                    <div class="text-chunk">
+                        <p>London and New York both enjoy significant competitive advantages over the major Gulf
+                            financial hubs in many sectors. Those include larger foreign exchange markets; government
+                            bond markets; derivatives markets; insurance and reinsurance markets; and global clearing
+                            and settlement platforms. Therefore, if the Gulf countries tried to compete through lowering
+                            regulatory requirements on such sectors, they would lose a strong competitive advantage and
+                            fail to develop equivalent financial depth.</p>
+                        <p>There is a better approach for matching competitiveness in areas that can improve long term
+                            economic development. Rather than cutting capital requirements, policy makers can design
+                            specific and targeted preferential treatments for lending that support of productive
+                            investments while maintaining strict underwriting standards and careful risk management
+                            practices. For example, capital requirements can be adjusted to promote financing new weak
+                            sectors like productive SMEs; logistics; renewable energy; technology infrastructure; and
+                            other key sectors essential to economic diversity.</p>
+                    </div>
+
+                    <div class="text-chunk">
+                        <p>The competitive advantage of the Gulf Countries does not lie in participating in a global
+                            competition to weaken regulatory protections, but rather in developing a banking system that
+                            is at once competitive, sustainable and built upon the unique characteristics of the local
+                            economies. True that banking is a global business, but there is no reason to divorce
+                            financial regulations from local context of each country. There is one important rule to
+                            always remember: each financial system is shaped by the contextualized economic structure it
+                            serves. Regulations that may be relevant to New York or London do not necessarily apply
+                            equally to Riyadh, Abu Dhabi, or Doha.</p>
+                    </div>
+                </article>
+            </main>
+        </div>
+    </section>
+
+    <!-- ============ RELATED ARTICLES (white background; copy an .article-card to add more) ============ -->
+    <section class="related-articles">
+        <div class="container">
+            <h2 class="related-articles__title">Keep reading</h2>
+            <div class="related-articles__grid">
+                <a class="article-card" href="#">
+                    <div class="article-card__image" style="--card-image: var(--placeholder-image-1)"></div>
+                    <div class="article-card__content">
+                        <small class="article-card__category">Strategy</small>
+                        <h3 class="article-card__title">Governing family businesses across generations</h3>
+                        <p class="article-card__excerpt">How boards balance loyalty, legacy, and performance.</p>
+                    </div>
+                </a>
+                <a class="article-card" href="#">
+                    <div class="article-card__image" style="--card-image: var(--placeholder-image-2)"></div>
+                    <div class="article-card__content">
+                        <small class="article-card__category">Leadership</small>
+                        <h3 class="article-card__title">Why middle managers decide whether change sticks</h3>
+                        <p class="article-card__excerpt">Lessons from organizations that transformed from within.</p>
+                    </div>
+                </a>
+                <a class="article-card" href="#">
+                    <div class="article-card__image" style="--card-image: var(--placeholder-image-3)"></div>
+                    <div class="article-card__content">
+                        <small class="article-card__category">Ethics</small>
+                        <h3 class="article-card__title">Building integrity into promotion systems</h3>
+                        <p class="article-card__excerpt">Practical indicators to spot risk before authority is granted.
+                        </p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="site-footer">
+        <div class="footer-bottom">
+            <ul class="social-links">
+                <li><a class="social-fb-icon" href="https://www.facebook.com/OSBAUB/" target="_blank" rel="noopener"
+                        aria-label="Facebook">&nbsp;</a></li>
+                <li><a class="social-tw-icon" href="https://twitter.com/aubosb" target="_blank" rel="noopener"
+                        aria-label="Twitter">&nbsp;</a></li>
+                <li><a class="social-in-icon"
+                        href="https://www.linkedin.com/company/aub-suliman-s-olayan-school-of-business-osb-/"
+                        target="_blank" rel="noopener" aria-label="LinkedIn">&nbsp;</a></li>
+                <li><a class="social-ig-icon" href="https://www.instagram.com/osb_aub/" target="_blank" rel="noopener"
+                        aria-label="Instagram">&nbsp;</a></li>
+                <li><a class="social-yt-icon" href="https://www.youtube.com/@AUBOSB" target="_blank" rel="noopener"
+                        aria-label="Youtube">&nbsp;</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <!-- ============ SCRIPT: reading progress bar + mobile menu + image carousel ============ -->
+    <script>
+        var progressBar = document.getElementById('reading-progress-bar');
+        var articleLayout = document.getElementById('article-layout');
+
+        function updateReadingProgress() {
+            var box = articleLayout.getBoundingClientRect();
+            var scrolled = -box.top + window.innerHeight * 0.2;
+            var total = box.height - window.innerHeight * 0.6;
+            var percent = Math.min(1, Math.max(0, scrolled / total)) * 100;
+            progressBar.style.width = percent + '%';
+        }
+        window.addEventListener('scroll', updateReadingProgress, { passive: true });
+        window.addEventListener('resize', updateReadingProgress);
+        updateReadingProgress();
+
+        // ---- Mobile menu: open / close ----
+        var menuToggle = document.getElementById('menu-toggle');
+        var mainMenu = document.getElementById('main-menu');
+        menuToggle.addEventListener('click', function () {
+            var isOpen = mainMenu.classList.toggle('is-open');
+            menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+        });
+
+        // ---- Image carousel: previous / next buttons, dots, and slow autoplay ----
+        var carouselTrack = document.getElementById('carousel-track');
+        var carouselDots = [].slice.call(document.querySelectorAll('.carousel__dot'));
+        var currentSlide = 0;
+
+        function showSlide(index) {
+            currentSlide = (index + carouselDots.length) % carouselDots.length;
+            carouselTrack.style.transform = 'translateX(-' + currentSlide * 100 + '%)';
+            carouselDots.forEach(function (dot, i) {
+                dot.setAttribute('aria-current', i === currentSlide ? 'true' : 'false');
+            });
+        }
+        document.getElementById('carousel-previous').addEventListener('click', function () { showSlide(currentSlide - 1); });
+        document.getElementById('carousel-next').addEventListener('click', function () { showSlide(currentSlide + 1); });
+        carouselDots.forEach(function (dot, i) { dot.addEventListener('click', function () { showSlide(i); }); });
+        showSlide(0);
+
+        var carouselElement = document.getElementById('carousel');
+        var autoplay = null;
+        function startAutoplay() { autoplay = setInterval(function () { showSlide(currentSlide + 1); }, 6000); }
+        function stopAutoplay() { clearInterval(autoplay); }
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            startAutoplay();
+            carouselElement.addEventListener('mouseenter', stopAutoplay);
+            carouselElement.addEventListener('mouseleave', startAutoplay);
+            carouselElement.addEventListener('focusin', stopAutoplay);
+        }
+    </script>
+
+</body>
+
+</html>
