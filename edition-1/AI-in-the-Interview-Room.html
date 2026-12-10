@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>AI in the Interview Room: Is It the Application or the Chatbot?</title>
+
+    <!-- Shared: brand tokens, base, header (menu), footer -->
+    <link rel="stylesheet" href="../css/main.css">
+
+    <!-- Article-specific styles (accent color: blue #405094) -->
+    <style>
+        /* =====================================================================
+       TABLE OF CONTENTS (article styles)
+       1. Article tokens + images            <-- edit these first
+       2. Article intro + cover carousel
+       3. Article layout (sidebar + text)
+       4. Sidebar
+       5. Article text + section headings
+       6. Blue research note + pull quote
+       7. Dark image section (What to Do Differently -> end)
+       8. Related articles (white)
+       9. Responsive
+       ===================================================================== */
+
+
+        /* ---------- 1. ARTICLE TOKENS + IMAGES ---------- */
+        :root {
+            --color-accent: #405094;
+            /* this article's accent (content only) */
+            --color-accent-dark: #2e3a6e;
+
+            --line-height-paragraph: 1.55;
+            /* tighter than the shared default (1.75) */
+            --font-size-quote: 1.5rem;
+            --font-size-subtitle: 1.375rem;
+            --font-size-title: clamp(2.25rem, 5vw, 3.25rem);
+            --font-size-section: 1.5rem;
+            --font-size-sidebar: 0.85rem;
+
+            --sidebar-width: 300px;
+            --layout-column-gap: 3rem;
+            --article-box-padding: 2rem;
+            --paragraph-spacing: 1.15rem;
+
+            /* Carousel + dark-section images (paths relative to this page) */
+            --banner-image-1: url("images/AUB-OSB-The-Readers-Dialogue-Ai-in-the-Interview-Room-Banner-1.jpg");
+            --banner-image-2: url("images/AUB-OSB-The-Readers-Dialogue-Ai-in-the-Interview-Room-Banner-2.jpg");
+            --banner-image-3: url("images/AUB-OSB-The-Readers-Dialogue-Ai-in-the-Interview-Room-Banner-3.jpg");
+
+            /* Related-article placeholders (blue): replace with url("your-image.jpg") */
+            --placeholder-image-1: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23c9ccd6'/%3E%3Cstop offset='1' stop-color='%238b8fa0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='160' height='100' fill='url(%23a)'/%3E%3Crect x='20' y='55' width='120' height='8' fill='%233e3e4a'/%3E%3Ccircle cx='55' cy='38' r='11' fill='%23f4f4f8'/%3E%3Ccircle cx='105' cy='38' r='11' fill='%23e3e3ea'/%3E%3Crect x='42' y='50' width='26' height='6' fill='%23405094'/%3E%3C/svg%3E");
+            --placeholder-image-2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100'%3E%3Crect width='160' height='100' fill='%23252530'/%3E%3Crect x='14' y='60' width='22' height='30' fill='%23405094'/%3E%3Crect x='44' y='42' width='22' height='48' fill='%235a6bb0'/%3E%3Crect x='74' y='28' width='22' height='62' fill='%23c9ccd6'/%3E%3Crect x='104' y='14' width='22' height='76' fill='%23f4f4f8'/%3E%3C/svg%3E");
+            --placeholder-image-3: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100'%3E%3Crect width='160' height='100' fill='%23f4f4f8'/%3E%3Ccircle cx='110' cy='40' r='38' fill='%23405094'/%3E%3Ccircle cx='80' cy='60' r='38' fill='%232e3a6e' fill-opacity='.85'/%3E%3Crect x='14' y='76' width='60' height='4' fill='%233e3e4a'/%3E%3Crect x='14' y='84' width='40' height='4' fill='%233e3e4a'/%3E%3C/svg%3E");
+        }
+
+        main a:focus-visible,
+        .carousel button:focus-visible,
+        .related-articles a:focus-visible {
+            outline: 3px solid var(--color-accent);
+            outline-offset: 3px;
+        }
+
+
+        /* ---------- 2. ARTICLE INTRO + COVER CAROUSEL ---------- */
+        .article-intro {
+            padding-top: 4rem;
+            padding-bottom: 2.5rem;
+        }
+
+        .article-intro__category {
+            margin: 0 0 1rem;
+            color: var(--color-primary);
+            /* brand burgundy, per brief */
+            font-weight: 500;
+        }
+
+        .article-intro__title {
+            margin: 0 0 1.25rem;
+            font-size: var(--font-size-title);
+            font-weight: 500;
+            line-height: 1.1;
+            letter-spacing: -0.015em;
+            color: var(--color-heading);
+        }
+
+        .article-intro__subtitle {
+            margin: 0 0 2rem;
+            font-size: var(--font-size-subtitle);
+            line-height: 1.4;
+        }
+
+        .article-intro__meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .article-intro__meta b {
+            color: var(--color-heading);
+            font-weight: 500;
+        }
+
+        .carousel {
+            position: relative;
+            overflow: hidden;
+            height: clamp(240px, 34vw, 440px);
+            background: #0f0f14;
+        }
+
+        .carousel__track {
+            display: flex;
+            height: 100%;
+            transition: transform 0.8s var(--ease-signature);
+        }
+
+        .carousel__slide {
+            position: relative;
+            flex: 0 0 100%;
+            background-image: var(--slide-image);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .carousel__button {
+            position: absolute;
+            top: 50%;
+            width: 44px;
+            height: 44px;
+            margin-top: -22px;
+            border: 0;
+            border-radius: var(--radius-pill);
+            background: rgba(255, 255, 255, 0.85);
+            color: var(--color-accent);
+            font-size: 1.5rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: background 0.4s var(--ease-signature);
+        }
+
+        .carousel__button:hover,
+        .carousel__button:focus-visible {
+            background: #fff;
+        }
+
+        .carousel__button--previous {
+            left: 1rem;
+        }
+
+        .carousel__button--next {
+            right: 1rem;
+        }
+
+        .carousel__dots {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .carousel__dot {
+            width: 10px;
+            height: 10px;
+            padding: 0;
+            border: 0;
+            border-radius: var(--radius-pill);
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+        }
+
+        .carousel__dot[aria-current="true"] {
+            background: #fff;
+        }
+
+
+        /* ---------- 3. ARTICLE LAYOUT (sidebar + text) ---------- */
+        .article-section {
+            padding-bottom: 4rem;
+        }
+
+        .article-layout {
+            display: grid;
+            grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+            gap: var(--layout-column-gap);
+            padding: 3.5rem var(--article-box-padding) 4rem;
+            background: var(--color-page-background);
+        }
+
+
+        /* ---------- 4. SIDEBAR (references + AI disclosure) ---------- */
+        .article-sidebar {
+            position: sticky;
+            top: 118px;
+            align-self: start;
+            max-height: calc(100vh - 140px);
+            overflow-y: auto;
+            padding-right: 1.5rem;
+            border-right: 1px solid var(--color-border);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            font-size: var(--font-size-sidebar);
+            line-height: 1.5;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(64, 80, 148, 0.4) transparent;
+        }
+
+        .article-sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .article-sidebar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .article-sidebar::-webkit-scrollbar-thumb {
+            background: rgba(64, 80, 148, 0.35);
+            border-radius: var(--radius-pill);
+        }
+
+        .article-sidebar::-webkit-scrollbar-thumb:hover {
+            background: var(--color-accent);
+        }
+
+        .sidebar-section+.sidebar-section {
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .sidebar-section__title {
+            margin: 0 0 0.6rem;
+            font-size: inherit;
+            font-weight: 700;
+            color: var(--color-heading);
+        }
+
+        .sidebar-section ol {
+            margin: 0;
+            padding-left: 1.25rem;
+        }
+
+        .sidebar-section li {
+            margin-bottom: 0.6rem;
+            overflow-wrap: anywhere;
+        }
+
+        .sidebar-section li:last-child {
+            margin-bottom: 0;
+        }
+
+        .sidebar-section p {
+            margin: 0;
+        }
+
+        .sidebar-section a {
+            color: var(--color-accent);
+            text-decoration-thickness: 1px;
+            text-underline-offset: 2px;
+        }
+
+
+        /* ---------- 5. ARTICLE TEXT + SECTION HEADINGS ---------- */
+        .article-body p {
+            margin: 0 0 var(--paragraph-spacing);
+        }
+
+        .article-body>.text-chunk:first-child p:first-child {
+            color: var(--color-heading);
+        }
+
+        /* Text chunk = one section flowing into two columns, separated by a thin line */
+        .text-chunk {
+            column-count: 2;
+            column-gap: 2.5rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .text-chunk:first-child {
+            margin-top: 0;
+            padding-top: 0;
+            border-top: 0;
+        }
+
+        .text-chunk p {
+            orphans: 2;
+            widows: 2;
+        }
+
+        .text-chunk p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Section heading: white text on an accent-blue block (as in the print layout). No numbering. */
+        .article-body h2 {
+            column-span: all;
+            margin: 0 0 1.5rem;
+            padding: 1.1rem 1.4rem;
+            background: var(--color-accent);
+            color: #fff;
+            font-size: var(--font-size-section);
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+
+        .article-body .dark-section h2 {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        /* Sub-heading (skills, tips): flows inside the columns */
+        .article-body h3 {
+            margin: 0 0 0.5rem;
+            font-size: inherit;
+            font-weight: 700;
+            line-height: 1.4;
+            color: var(--color-accent);
+            break-after: avoid;
+        }
+
+        .article-body p+h3 {
+            margin-top: 1.5rem;
+        }
+
+
+        /* ---------- 6. BLUE RESEARCH NOTE + PULL QUOTE ---------- */
+        .article-body .article-note {
+            padding: 1.25rem 1.4rem;
+            background: var(--color-accent);
+            color: #fff;
+            font-style: italic;
+            break-inside: avoid;
+        }
+
+        .pull-quote {
+            position: relative;
+            margin: 2.5rem 0;
+            padding-left: 3.5rem;
+        }
+
+        .pull-quote::before {
+            content: "\201C";
+            position: absolute;
+            left: 0;
+            top: -0.5rem;
+            font: 700 4rem/1 Georgia, serif;
+            color: var(--color-accent);
+        }
+
+        .pull-quote blockquote {
+            margin: 0;
+            font-size: var(--font-size-quote);
+            line-height: 1.45;
+            font-weight: 500;
+            color: var(--color-heading);
+        }
+
+        .pull-quote blockquote::after {
+            content: "\201D";
+            margin-left: 0.4rem;
+            font: 700 2.5rem/0 Georgia, serif;
+            vertical-align: -0.4em;
+            color: var(--color-accent);
+        }
+
+        .pull-quote figcaption {
+            margin-top: 0.75rem;
+        }
+
+
+        /* ---------- 7. DARK IMAGE SECTION (What to Do Differently -> end) ---------- */
+        /* Bleeds to the right and bottom edges of the white article box */
+        .dark-section {
+            --dark-overlay: 0.75;
+            /* 0 = full image, 1 = solid black. Was 0.9, which hid the image */
+            position: relative;
+            isolation: isolate;
+            margin: 3rem calc(var(--article-box-padding) * -1) -4rem 0;
+            padding: 3rem var(--article-box-padding) 3.5rem 2.5rem;
+            background: #000 url("images/AUB-OSB-The-Readers-Dialogue-Ai-in-the-Interview-Room-Banner-3.jpg") center / cover no-repeat;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .dark-section::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: rgba(0, 0, 0, var(--dark-overlay));
+        }
+
+        .dark-section>* {
+            position: relative;
+        }
+
+        .dark-section .text-chunk {
+            border-top-color: rgba(255, 255, 255, 0.18);
+        }
+
+        .dark-section h3 {
+            color: #fff;
+        }
+
+        .dark-section p {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+
+        /* ---------- 8. RELATED ARTICLES (white background) ---------- */
+        .related-articles {
+            /* fixed light colors so the section stays white in dark mode too */
+            --color-heading: #0f0f14;
+            --color-text: #3e3e4a;
+            --color-page-background: #ffffff;
+            --color-border: #e3e3ea;
+            padding: 4rem 0 5rem;
+            background: #ffffff;
+            color: var(--color-text);
+        }
+
+        .related-articles__title {
+            margin: 0 0 1.5rem;
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--color-primary);
+            /* brand burgundy, per brief */
+        }
+
+        .related-articles__grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .article-card {
+            display: block;
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-medium);
+            background: var(--color-page-background);
+            color: inherit;
+            text-decoration: none;
+            transition: transform 0.6s var(--ease-signature), box-shadow 0.6s var(--ease-signature);
+        }
+
+        .article-card:hover,
+        .article-card:focus-visible {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-glass);
+        }
+
+        .article-card__image {
+            aspect-ratio: 16 / 10;
+            background-size: cover;
+            background-position: center;
+            background-image: var(--card-image);
+        }
+
+        .article-card__content {
+            padding: 1.25rem;
+        }
+
+        .article-card__category {
+            color: var(--color-primary);
+            /* brand burgundy, per brief */
+            font-weight: 500;
+        }
+
+        .article-card__title {
+            margin: 0.25rem 0 0.5rem;
+            font-size: 1rem;
+            font-weight: 700;
+            line-height: 1.4;
+            color: var(--color-heading);
+        }
+
+        .article-card__excerpt {
+            margin: 0;
+            line-height: 1.5;
+        }
+
+
+        /* ---------- 9. RESPONSIVE ---------- */
+        @media (max-width: 980px) {
+            .article-layout {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .article-sidebar {
+                position: static;
+                order: 2;
+                max-height: none;
+                margin-top: 3rem;
+                padding: 2rem 0 0;
+                border-right: 0;
+                border-top: 1px solid var(--color-border);
+            }
+
+            .dark-section {
+                margin: 3rem calc(var(--article-box-padding) * -1) 0;
+                padding-left: var(--article-box-padding);
+            }
+        }
+
+        @media (max-width: 860px) {
+            :root {
+                --article-box-padding: 1.25rem;
+            }
+
+            .related-articles__grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pull-quote {
+                padding-left: 2.5rem;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .text-chunk {
+                column-count: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============ SITE HEADER ============ -->
+    <header>
+        <div class="bar">
+            <a href="#"><img src="https://liiwaa-osb.github.io/AUB-OSB-CMS/images/logos/AUB+OSB-Merged-Logo-white.png"
+                    alt="AUB Olayan School of Business"></a>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false"
+                aria-controls="main-menu"><span></span><span></span><span></span></button>
+            <nav id="main-menu" aria-label="Main">
+                <a href="#" class="cur">Home</a>
+                <a href="#">Contact Us</a>
+            </nav>
+        </div>
+        <div class="reading-progress"><span class="reading-progress__bar" id="reading-progress-bar"></span></div>
+    </header>
+
+    <!-- ============ ARTICLE INTRO ============ -->
+    <section class="container article-intro">
+        <p class="article-intro__category">Human Resources · Hiring</p>
+        <h1 class="article-intro__title">AI in the Interview Room</h1>
+        <p class="article-intro__subtitle">Is it the Application or the Chatbot?</p>
+        <div class="article-intro__meta">
+            <span>By <b>Yousra Chebbo</b></span>
+            <span><b>Research Associate</b></span>
+        </div>
+    </section>
+
+    <!-- Image carousel -->
+    <div class="container article-cover">
+        <div class="carousel" id="carousel" aria-roledescription="carousel" aria-label="Article images">
+            <div class="carousel__track" id="carousel-track">
+                <div class="carousel__slide" style="--slide-image: var(--banner-image-1)" role="group"
+                    aria-label="Image 1 of 3"></div>
+                <div class="carousel__slide" style="--slide-image: var(--banner-image-2)" role="group"
+                    aria-label="Image 2 of 3"></div>
+                <div class="carousel__slide" style="--slide-image: var(--banner-image-3)" role="group"
+                    aria-label="Image 3 of 3"></div>
+            </div>
+            <button class="carousel__button carousel__button--previous" id="carousel-previous"
+                aria-label="Previous image">&#8249;</button>
+            <button class="carousel__button carousel__button--next" id="carousel-next"
+                aria-label="Next image">&#8250;</button>
+            <div class="carousel__dots" id="carousel-dots"><button class="carousel__dot"
+                    aria-label="Go to image 1"></button><button class="carousel__dot"
+                    aria-label="Go to image 2"></button><button class="carousel__dot"
+                    aria-label="Go to image 3"></button></div>
+        </div>
+    </div>
+
+    <!-- ============ ARTICLE: SIDEBAR + TEXT ============ -->
+    <section class="container article-section">
+        <div class="article-layout" id="article-layout">
+
+            <aside class="article-sidebar" aria-label="References and AI disclosure">
+                <div class="sidebar-section">
+                    <h4 class="sidebar-section__title">References</h4>
+                    <ol>
+                        <li>Boston Consulting Group. (2025). AI at work: Momentum builds, but gaps remain.
+                            <a href="https://www.bcg.com/publications/2025/ai-at-work-momentum-builds-but-gaps-remain"
+                                target="_blank"
+                                rel="noopener">https://www.bcg.com/publications/2025/ai-at-work-momentum-builds-but-gaps-remain</a>
+                        </li>
+                        <li>Boston Consulting Group. (2026). AI will reshape more jobs than it replaces.
+                            <a href="https://www.bcg.com/publications/2026/ai-will-reshape-more-jobs-than-it-replaces"
+                                target="_blank"
+                                rel="noopener">https://www.bcg.com/publications/2026/ai-will-reshape-more-jobs-than-it-replaces</a>
+                        </li>
+                        <li>Boston Consulting Group. Careers in AI at BCG.
+                            <a href="https://careers.bcg.com/global/en/careers-in-ai" target="_blank"
+                                rel="noopener">https://careers.bcg.com/global/en/careers-in-ai</a>
+                        </li>
+                        <li>PwC. (2026). AI reshapes global labour market into two distinct paths, rewarding human
+                            skills: PwC 2026
+                            Global AI Jobs Barometer.
+                            <a href="https://www.pwc.com/gx/en/news-room/press-releases/2026/pwc-2026-ai-jobs-barometer.html"
+                                target="_blank"
+                                rel="noopener">https://www.pwc.com/gx/en/news-room/press-releases/2026/pwc-2026-ai-jobs-barometer.html</a>
+                        </li>
+                    </ol>
+                </div>
+                <div class="sidebar-section">
+                    <h4 class="sidebar-section__title">AI disclosure</h4>
+                    <p>Placeholder text: artificial intelligence was used to support language refinement, editing, and
+                        structural
+                        organization of this manuscript. The author reviewed, verified, and takes full responsibility
+                        for all
+                        content presented.</p>
+                </div>
+            </aside>
+
+            <main>
+                <article class="article-body">
+
+                    <!-- Introduction -->
+                    <div class="text-chunk">
+                        <p>AI tools have quietly become part of the interview room. Candidates today can receive instant
+                            coaching
+                            during conversations, generate and refine responses in real time, and present a version of
+                            themselves
+                            that may not reflect their true skills. For hiring managers and HR teams, this presents a
+                            significant
+                            challenge: the conventional job interview no longer accurately reflects a candidate’s true
+                            capabilities.
+                        </p>
+                        <p>The natural reaction is to increase restrictions, ask candidates to share their screens,
+                            prohibit
+                            devices, or look for signs of AI use. But that strategy backfires. It creates distrust,
+                            damages the
+                            candidate’s experience, and overlooks the real challenge.</p>
+                        <p>The smarter strategy is to stop focusing on AI detection and redesign interviews to reduce
+                            reliance on
+                            AI.</p>
+                        <p>This shift is already evident in the data. According to PwC's 2026 Global AI Jobs Barometer
+                            report,
+                            entry-level roles highly exposed to AI are now seven times more likely to demand
+                            traditionally senior
+                            skills, “human-intensive” skills such as leadership, creativity, and face-to-face
+                            interaction, qualities
+                            that are difficult to demonstrate through rehearsed, AI-assisted interview responses.</p>
+                    </div>
+
+                    <!-- The real problem isn't the candidate -->
+                    <div class="text-chunk">
+                        <h2>The real problem isn’t the candidate</h2>
+                        <p>When a candidate relies on ChatGPT during an interview to answer questions, the technology is
+                            not
+                            violating the system. It reveals the limitations of your hiring process.</p>
+                        <p>If your interview questions have well-defined answers, AI will answer them successfully. When
+                            the
+                            process prioritizes polish over thinking, a chatbot will consistently outperform human
+                            performance. The
+                            issue is not the candidates' ingenuity but the fact that many standard interview formats
+                            were not
+                            designed to measure job performance.</p>
+                        <p>Research in organizational behavior indicates that success in a role depends on how
+                            candidates handle
+                            ambiguity, understand others, and collaborate under pressure. Precisely those skills that AI
+                            cannot
+                            replicate. And they are precisely the skills that most interviews do not evaluate.</p>
+                        <p class="article-note">Findings from Boston Consulting Group's 2025 AI at Work survey provide
+                            further
+                            support for this pattern. Although AI has become widespread among employees, with most now
+                            using it
+                            regularly, concerns persist about insufficient oversight, ambiguous accountability, and
+                            potential bias in
+                            consequential decisions, including recruitment. This highlights how the deployment of
+                            technology can
+                            outpace the institutional processes needed to govern it effectively.</p>
+                    </div>
+
+                    <!-- Five Skills AI Cannot Replicate -->
+                    <div class="text-chunk">
+                        <h2>Five Skills AI Cannot Replicate</h2>
+                        <h3>1. Reading the Room</h3>
+                        <p>Social awareness is among the most effective predictors of workplace success, and one of the
+                            hardest
+                            skills for AI to simulate. Observe how a candidate reacts when you shift your tone in the
+                            conversation or
+                            gently challenge one of their answers and see whether they adjust.</p>
+                        <p>A practical approach is to start the first few minutes of casual talk before the formal
+                            interview
+                            starts. First, establish a baseline on the candidate's communication style. Then observe
+                            whether that
+                            baseline remains consistent or shifts once the interview starts.</p>
+                    </div>
+
+                    <div class="text-chunk">
+                        <h3>2. Critical Thinking in Uncertain Situations</h3>
+                        <p>There is a clear distinction between a candidate who uses AI to enhance their thinking and
+                            using it as a
+                            substitute for it. You can see it in their reasoning process.</p>
+                        <p>Present messy, unclear scenarios, with no single right answer, and ask them to walk them
+                            through their
+                            thinking process rather than only their conclusion.</p>
+                        <p>The prompt: "How would you build a data pipeline from A to B?" is an effective weak question.
+                            A stronger
+                            prompt is: "Explain to me how to walk me through this situation when some key information is
+                            missing”.
+                            Focus on logic, not memorized answers.</p>
+                        <p>Give candidates messy, ambiguous scenarios without a correct single solution. Ask them to
+                            show their
+                            reasoning, not just their conclusion. "How would you set up a data pipeline from A to B?" is
+                            a weakly
+                            framed question. Explain how to handle this situation, acknowledging that some pieces of
+                            information are
+                            missing. "Walk me through how you would approach this situation, given that you are missing
+                            some key
+                            information" is a stronger one. Focus on reasoning, not memorization.</p>
+                    </div>
+
+                    <div class="text-chunk">
+                        <h3>3. Curiosity and the quality of their Questions</h3>
+                        <p>Genuinely curious candidates ask good questions. Candidates who rely on a script do not.</p>
+                        <p>Try intentionally leaving an incomplete or vague in describing a role or challenge. Check if
+                            they detect
+                            the gap and request clarification.</p>
+                        <p>A finance candidate asks, "How should I approach the month-end closing?"</p>
+                        <p>When you provide context, the response is likely to regurgitate from a standard script. A
+                            candidate
+                            asking: “What systems exist today, and where does the process tend to fail?" reflects clear
+                            actual
+                            thinking.</p>
+                    </div>
+
+                    <div class="text-chunk">
+                        <h3>4. Adaptability When Surprised</h3>
+                        <p>Smooth responses on familiar topics reveal little. How a candidate reacts when the unexpected
+                            happens
+                            reveals much more.</p>
+                        <p>Midway through the interview, ask the candidate to walk you through a real project they have
+                            worked on.
+                            The objectives of these activities are to assess their understanding and their ability to
+                            adapt without
+                            relying on a script when circumstances change.</p>
+                    </div>
+
+                    <div class="text-chunk">
+                        <h3>5. Collaboration in Real Time</h3>
+                        <p>Some organizations are now using group interviews, in which three or four candidates are on a
+                            video call
+                            together to engage in a case discussion or a shared challenge. The format provides richer
+                            insights than
+                            traditional one-on-one interviews. It reveals who amplifies others' ideas, who builds on
+                            other
+                            contributions, and who contributes within the group setting. For team-oriented roles, this
+                            format offers
+                            clear insights; while a chatbot can help generate answers, it cannot build trust, work
+                            effectively with
+                            others, or adapt.</p>
+                    </div>
+
+                    <figure class="pull-quote">
+                        <blockquote>We see AI as an aid to recruitment professionals</blockquote>
+                        <figcaption>BCG, on responsible AI use in hiring</figcaption>
+                    </figure>
+
+                    <!-- Dark image section: What to Do Differently Starting Now -> The Bottom Line -->
+                    <div class="dark-section">
+                        <div class="text-chunk">
+                            <h2>What to Do Differently Starting Now</h2>
+                            <p>You do not need to design your whole hiring process to make it AI-resilient. A few
+                                suggestions can be
+                                surprisingly effective.</p>
+                            <h3>Replace “walk me through the approach" with "what do you know about this?"</h3>
+                            <p>Process-oriented questions reveal how people think. Whereas knowledge questions often
+                                assess memory,
+                                and memory is exactly where AI provides the greatest advantage.</p>
+                            <h3>Incorporate deliberate surprises.</h3>
+                            <p>An unexpected shift into the mid-interview, a spontaneous request for clarification, or a
+                                spontaneous
+                                request. These situations of uncertainty reveal how candidates distinguish themselves.
+                            </p>
+                            <h3>Use a deliberate pause after each question.</h3>
+                            <p>Observe how they interact, whether they stay confident and remain composed. Their
+                                reaction can offer
+                                more signals than the prepared answers.</p>
+                            <h3>Ask the candidate how they use AI at work.</h3>
+                            <p>How often do they use it? Include use cases and frequency. This reflects their judgment
+                                rather than
+                                their technical skills.</p>
+                        </div>
+
+                        <div class="text-chunk">
+                            <h2>The Bottom Line</h2>
+                            <p>The reality is that the candidates are going to use AI in your interview process. The
+                                challenge is
+                                about designing a process that AI cannot replicate.</p>
+                            <p>If a chatbot can successfully pass your interview, that is not a candidate failure.
+                                That’s the design
+                                of the interview itself.</p>
+                            <p>The good news is that this issue doesn’t require new tools, an overhaul of your process,
+                                or new
+                                technology. It can be addressed through better questions, clearer definitions, and
+                                modest creativity on
+                                what you’re really trying to learn.</p>
+                        </div>
+                    </div>
+                </article>
+            </main>
+        </div>
+    </section>
+
+    <!-- ============ RELATED ARTICLES (white background; copy an .article-card to add more) ============ -->
+    <section class="related-articles">
+        <div class="container">
+            <h2 class="related-articles__title">Keep reading</h2>
+            <div class="related-articles__grid">
+                <a class="article-card" href="#">
+                    <div class="article-card__image" style="--card-image: var(--placeholder-image-1)"></div>
+                    <div class="article-card__content">
+                        <small class="article-card__category">Strategy</small>
+                        <h3 class="article-card__title">Governing family businesses across generations</h3>
+                        <p class="article-card__excerpt">How boards balance loyalty, legacy, and performance.</p>
+                    </div>
+                </a>
+                <a class="article-card" href="#">
+                    <div class="article-card__image" style="--card-image: var(--placeholder-image-2)"></div>
+                    <div class="article-card__content">
+                        <small class="article-card__category">Leadership</small>
+                        <h3 class="article-card__title">Why middle managers decide whether change sticks</h3>
+                        <p class="article-card__excerpt">Lessons from organizations that transformed from within.</p>
+                    </div>
+                </a>
+                <a class="article-card" href="#">
+                    <div class="article-card__image" style="--card-image: var(--placeholder-image-3)"></div>
+                    <div class="article-card__content">
+                        <small class="article-card__category">Ethics</small>
+                        <h3 class="article-card__title">Building integrity into promotion systems</h3>
+                        <p class="article-card__excerpt">Practical indicators to spot risk before authority is granted.
+                        </p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="site-footer">
+        <div class="footer-bottom">
+            <ul class="social-links">
+                <li><a class="social-fb-icon" href="https://www.facebook.com/OSBAUB/" target="_blank" rel="noopener"
+                        aria-label="Facebook">&nbsp;</a></li>
+                <li><a class="social-tw-icon" href="https://twitter.com/aubosb" target="_blank" rel="noopener"
+                        aria-label="Twitter">&nbsp;</a></li>
+                <li><a class="social-in-icon"
+                        href="https://www.linkedin.com/company/aub-suliman-s-olayan-school-of-business-osb-/"
+                        target="_blank" rel="noopener" aria-label="LinkedIn">&nbsp;</a></li>
+                <li><a class="social-ig-icon" href="https://www.instagram.com/osb_aub/" target="_blank" rel="noopener"
+                        aria-label="Instagram">&nbsp;</a></li>
+                <li><a class="social-yt-icon" href="https://www.youtube.com/@AUBOSB" target="_blank" rel="noopener"
+                        aria-label="Youtube">&nbsp;</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <!-- ============ SCRIPT: reading progress bar + mobile menu + image carousel ============ -->
+    <script>
+        var progressBar = document.getElementById('reading-progress-bar');
+        var articleLayout = document.getElementById('article-layout');
+
+        function updateReadingProgress() {
+            var box = articleLayout.getBoundingClientRect();
+            var scrolled = -box.top + window.innerHeight * 0.2;
+            var total = box.height - window.innerHeight * 0.6;
+            var percent = Math.min(1, Math.max(0, scrolled / total)) * 100;
+            progressBar.style.width = percent + '%';
+        }
+        window.addEventListener('scroll', updateReadingProgress, { passive: true });
+        window.addEventListener('resize', updateReadingProgress);
+        updateReadingProgress();
+
+        // ---- Mobile menu: open / close ----
+        var menuToggle = document.getElementById('menu-toggle');
+        var mainMenu = document.getElementById('main-menu');
+        menuToggle.addEventListener('click', function () {
+            var isOpen = mainMenu.classList.toggle('is-open');
+            menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+        });
+
+        // ---- Image carousel: previous / next buttons, dots, and slow autoplay ----
+        var carouselTrack = document.getElementById('carousel-track');
+        var carouselDots = [].slice.call(document.querySelectorAll('.carousel__dot'));
+        var currentSlide = 0;
+
+        function showSlide(index) {
+            currentSlide = (index + carouselDots.length) % carouselDots.length;
+            carouselTrack.style.transform = 'translateX(-' + currentSlide * 100 + '%)';
+            carouselDots.forEach(function (dot, i) {
+                dot.setAttribute('aria-current', i === currentSlide ? 'true' : 'false');
+            });
+        }
+        document.getElementById('carousel-previous').addEventListener('click', function () { showSlide(currentSlide - 1); });
+        document.getElementById('carousel-next').addEventListener('click', function () { showSlide(currentSlide + 1); });
+        carouselDots.forEach(function (dot, i) { dot.addEventListener('click', function () { showSlide(i); }); });
+        showSlide(0);
+
+        var carouselElement = document.getElementById('carousel');
+        var autoplay = null;
+        function startAutoplay() { autoplay = setInterval(function () { showSlide(currentSlide + 1); }, 6000); }
+        function stopAutoplay() { clearInterval(autoplay); }
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            startAutoplay();
+            carouselElement.addEventListener('mouseenter', stopAutoplay);
+            carouselElement.addEventListener('mouseleave', startAutoplay);
+            carouselElement.addEventListener('focusin', stopAutoplay);
+        }
+    </script>
+
+</body>
+
+</html>
