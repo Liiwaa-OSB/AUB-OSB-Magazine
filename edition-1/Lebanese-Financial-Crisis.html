@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Lebanon's Financial Crisis: When Delay Becomes Policy</title>
+
+    <!-- Shared: brand tokens, base, header (menu), footer -->
+    <link rel="stylesheet" href="../css/main.css">
+
+    <!-- Article-specific styles (accent color: yellow #fcb216) -->
+    <style>
+        /* =====================================================================
+       TABLE OF CONTENTS (article styles)
+       1. Article tokens + images            <-- edit these first
+       2. Article intro (title + yellow block over the carousel)
+       3. Cover carousel
+       4. Article layout (sidebar + text)
+       5. Sidebar
+       6. Article text (text chunks)
+       7. Image break (full-width image between paragraphs)
+       8. Accent section (yellow background + lettered list)
+       9. Related articles (white)
+       10. Responsive
+       ===================================================================== */
+
+
+        /* ---------- 1. ARTICLE TOKENS + IMAGES ---------- */
+        :root {
+            --color-accent: #fcb216;
+            /* this article's accent (content only) */
+            --color-on-accent: #1a1a1a;
+            /* text on yellow: dark for readability (white is hard to read on yellow) */
+
+            --line-height-paragraph: 1.55;
+            --font-size-subtitle: clamp(1.5rem, 2.6vw, 2rem);
+            --font-size-title: clamp(2.25rem, 5vw, 3.5rem);
+            --font-size-sidebar: 0.85rem;
+
+            --sidebar-width: 300px;
+            --layout-column-gap: 3rem;
+            --article-box-padding: 2rem;
+            --paragraph-spacing: 1.15rem;
+
+            /* Yellow block beside the title: width, and how far it overlaps the carousel */
+            --title-block-width: 340px;
+            --title-block-overlap: 90px;
+
+            /* Carousel + image-break images (paths relative to this page) */
+            --banner-image-1: url("images/AUB-OSB-The-Readers-Dialogue-Lebanese-Financial-Crisis-Banner-1.jpg");
+            --banner-image-2: url("images/AUB-OSB-The-Readers-Dialogue-Lebanese-Financial-Crisis-Banner-2.jpg");
+            --image-break: var(--banner-image-2);
+
+            /* Related-article placeholders (yellow): replace with url("your-image.jpg") */
+            --placeholder-image-1: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23c9ccd6'/%3E%3Cstop offset='1' stop-color='%238b8fa0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='160' height='100' fill='url(%23a)'/%3E%3Crect x='20' y='55' width='120' height='8' fill='%233e3e4a'/%3E%3Ccircle cx='55' cy='38' r='11' fill='%23f4f4f8'/%3E%3Ccircle cx='105' cy='38' r='11' fill='%23e3e3ea'/%3E%3Crect x='42' y='50' width='26' height='6' fill='%23fcb216'/%3E%3C/svg%3E");
+            --placeholder-image-2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100'%3E%3Crect width='160' height='100' fill='%23252530'/%3E%3Crect x='14' y='60' width='22' height='30' fill='%23fcb216'/%3E%3Crect x='44' y='42' width='22' height='48' fill='%23fdd06b'/%3E%3Crect x='74' y='28' width='22' height='62' fill='%23c9ccd6'/%3E%3Crect x='104' y='14' width='22' height='76' fill='%23f4f4f8'/%3E%3C/svg%3E");
+            --placeholder-image-3: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100'%3E%3Crect width='160' height='100' fill='%23f4f4f8'/%3E%3Ccircle cx='110' cy='40' r='38' fill='%23fcb216'/%3E%3Ccircle cx='80' cy='60' r='38' fill='%23d9940a' fill-opacity='.85'/%3E%3Crect x='14' y='76' width='60' height='4' fill='%233e3e4a'/%3E%3Crect x='14' y='84' width='40' height='4' fill='%233e3e4a'/%3E%3C/svg%3E");
+        }
+
+        main a:focus-visible,
+        .carousel button:focus-visible,
+        .related-articles a:focus-visible {
+            outline: 3px solid var(--color-accent);
+            outline-offset: 3px;
+        }
+
+
+        /* ---------- 2. ARTICLE INTRO (title + yellow block over the carousel) ---------- */
+        .article-intro {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) var(--title-block-width);
+            gap: 2.5rem;
+            align-items: stretch;
+            padding-top: 4rem;
+        }
+
+        .article-intro__text {
+            padding-bottom: 2.5rem;
+        }
+
+        .article-intro__category {
+            margin: 0 0 1rem;
+            color: var(--color-primary);
+            /* brand burgundy, per brief */
+            font-weight: 500;
+        }
+
+        .article-intro__title {
+            margin: 0 0 2rem;
+            font-size: var(--font-size-title);
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            color: var(--color-heading);
+        }
+
+        .article-intro__meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .article-intro__meta b {
+            color: var(--color-heading);
+            font-weight: 500;
+        }
+
+        /* Yellow block: holds the subtitle and runs down over the top of the carousel */
+        .article-intro__block {
+            display: flex;
+            align-items: center;
+            margin-bottom: calc(var(--title-block-overlap) * -1);
+            padding: 2.5rem 2.25rem;
+            background: var(--color-accent);
+        }
+
+        .article-intro__subtitle {
+            margin: 0;
+            font-size: var(--font-size-subtitle);
+            font-weight: 500;
+            line-height: 1.2;
+            color: var(--color-on-accent);
+        }
+
+
+        /* ---------- 3. COVER CAROUSEL ---------- */
+        .article-cover {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Short yellow bar on the top-left edge of the image */
+        .carousel::before {
+            content: "";
+            position: absolute;
+            z-index: 2;
+            top: 0;
+            left: 0;
+            width: min(240px, 30%);
+            height: 8px;
+            background: var(--color-accent);
+        }
+
+        .carousel {
+            position: relative;
+            overflow: hidden;
+            height: clamp(240px, 34vw, 440px);
+            background: #0f0f14;
+        }
+
+        .carousel__track {
+            display: flex;
+            height: 100%;
+            transition: transform 0.8s var(--ease-signature);
+        }
+
+        .carousel__slide {
+            position: relative;
+            flex: 0 0 100%;
+            background-image: var(--slide-image);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .carousel__button {
+            position: absolute;
+            top: 50%;
+            width: 44px;
+            height: 44px;
+            margin-top: -22px;
+            border: 0;
+            border-radius: var(--radius-pill);
+            background: rgba(255, 255, 255, 0.85);
+            color: var(--color-on-accent);
+            font-size: 1.5rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: background 0.4s var(--ease-signature);
+        }
+
+        .carousel__button:hover,
+        .carousel__button:focus-visible {
+            background: #fff;
+        }
+
+        .carousel__button--previous {
+            left: 1rem;
+        }
+
+        .carousel__button--next {
+            right: 1rem;
+        }
+
+        .carousel__dots {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .carousel__dot {
+            width: 10px;
+            height: 10px;
+            padding: 0;
+            border: 0;
+            border-radius: var(--radius-pill);
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+        }
+
+        .carousel__dot[aria-current="true"] {
+            background: var(--color-accent);
+        }
+
+
+        /* ---------- 4. ARTICLE LAYOUT (sidebar + text) ---------- */
+        .article-section {
+            padding-bottom: 4rem;
+        }
+
+        .article-layout {
+            display: grid;
+            grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+            gap: var(--layout-column-gap);
+            padding: 3.5rem var(--article-box-padding) 4rem;
+            background: var(--color-page-background);
+        }
+
+
+        /* ---------- 5. SIDEBAR (AI disclosure) ---------- */
+        .article-sidebar {
+            position: sticky;
+            top: 118px;
+            align-self: start;
+            max-height: calc(100vh - 140px);
+            overflow-y: auto;
+            padding-right: 1.5rem;
+            border-right: 1px solid var(--color-border);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            font-size: var(--font-size-sidebar);
+            line-height: 1.5;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(252, 178, 22, 0.5) transparent;
+        }
+
+        .article-sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .article-sidebar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .article-sidebar::-webkit-scrollbar-thumb {
+            background: rgba(252, 178, 22, 0.45);
+            border-radius: var(--radius-pill);
+        }
+
+        .article-sidebar::-webkit-scrollbar-thumb:hover {
+            background: var(--color-accent);
+        }
+
+        .sidebar-section__title {
+            margin: 0 0 0.6rem;
+            font-size: inherit;
+            font-weight: 700;
+            color: var(--color-heading);
+        }
+
+        .sidebar-section p {
+            margin: 0;
+        }
+
+
+        /* ---------- 6. ARTICLE TEXT (text chunks) ---------- */
+        .article-body p {
+            margin: 0 0 var(--paragraph-spacing);
+        }
+
+        .article-body>.text-chunk:first-child p:first-child {
+            color: var(--color-heading);
+        }
+
+        /* Text chunk = a group of paragraphs flowing into two columns, separated by a thin line */
+        .text-chunk {
+            column-count: 2;
+            column-gap: 2.5rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .text-chunk:first-child {
+            margin-top: 0;
+            padding-top: 0;
+            border-top: 0;
+        }
+
+        .text-chunk p {
+            orphans: 2;
+            widows: 2;
+        }
+
+        .text-chunk p:last-child {
+            margin-bottom: 0;
+        }
+
+
+        /* ---------- 7. IMAGE BREAK (full-width image between paragraphs) ---------- */
+        /* Bleeds to the right edge of the white article box, as in the print layout */
+        .image-break {
+            height: clamp(220px, 30vw, 380px);
+            margin: 2.5rem calc(var(--article-box-padding) * -1) 2.5rem 0;
+            background-image: var(--image-break);
+            background-size: cover;
+            background-position: center;
+        }
+
+
+        /* ---------- 8. ACCENT SECTION (yellow background + lettered list) ---------- */
+        .article-body .accent-section {
+            column-count: 1;
+            margin-top: 2.5rem;
+            padding: 2.25rem 2rem;
+            border-top: 0;
+            background: var(--color-accent);
+            color: var(--color-on-accent);
+        }
+
+        .accent-section p {
+            color: var(--color-on-accent);
+            font-weight: 500;
+        }
+
+        /* The a) b) c) d) letters come from the source document */
+        .lettered-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.25rem 2rem;
+            margin: 1.5rem 0 0;
+            padding: 0;
+            list-style: none;
+            counter-reset: none;
+        }
+
+        .lettered-list li {
+            padding: 1.25rem 1.25rem 1.25rem 1.25rem;
+            background: rgba(255, 255, 255, 0.92);
+            color: #3e3e4a;
+        }
+
+        .lettered-list__letter {
+            display: block;
+            margin-bottom: 0.35rem;
+            font-weight: 700;
+            color: #0f0f14;
+        }
+
+
+        /* ---------- 9. RELATED ARTICLES (white background) ---------- */
+        .related-articles {
+            /* fixed light colors so the section stays white in dark mode too */
+            --color-heading: #0f0f14;
+            --color-text: #3e3e4a;
+            --color-page-background: #ffffff;
+            --color-border: #e3e3ea;
+            padding: 4rem 0 5rem;
+            background: #ffffff;
+            color: var(--color-text);
+        }
+
+        .related-articles__title {
+            margin: 0 0 1.5rem;
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--color-primary);
+            /* brand burgundy, per brief */
+        }
+
+        .related-articles__grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .article-card {
+            display: block;
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-medium);
+            background: var(--color-page-background);
+            color: inherit;
+            text-decoration: none;
+            transition: transform 0.6s var(--ease-signature), box-shadow 0.6s var(--ease-signature);
+        }
+
+        .article-card:hover,
+        .article-card:focus-visible {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-glass);
+        }
+
+        .article-card__image {
+            aspect-ratio: 16 / 10;
+            background-size: cover;
+            background-position: center;
+            background-image: var(--card-image);
+        }
+
+        .article-card__content {
+            padding: 1.25rem;
+        }
+
+        .article-card__category {
+            color: var(--color-primary);
+            /* brand burgundy, per brief */
+            font-weight: 500;
+        }
+
+        .article-card__title {
+            margin: 0.25rem 0 0.5rem;
+            font-size: 1rem;
+            font-weight: 700;
+            line-height: 1.4;
+            color: var(--color-heading);
+        }
+
+        .article-card__excerpt {
+            margin: 0;
+            line-height: 1.5;
+        }
+
+
+        /* ---------- 10. RESPONSIVE ---------- */
+        @media (max-width: 980px) {
+            .article-layout {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .article-sidebar {
+                position: static;
+                order: 2;
+                max-height: none;
+                margin-top: 3rem;
+                padding: 2rem 0 0;
+                border-right: 0;
+                border-top: 1px solid var(--color-border);
+            }
+
+            .image-break {
+                margin-left: calc(var(--article-box-padding) * -1);
+            }
+        }
+
+        @media (max-width: 860px) {
+            :root {
+                --article-box-padding: 1.25rem;
+            }
+
+            /* Yellow block moves under the title and stops overlapping the image */
+            .article-intro {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .article-intro__block {
+                margin-bottom: 2rem;
+                padding: 1.75rem 1.5rem;
+            }
+
+            .related-articles__grid,
+            .lettered-list {
+                grid-template-columns: 1fr;
+            }
+
+            .article-body .accent-section {
+                padding: 1.75rem 1.25rem;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .text-chunk {
+                column-count: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============ SITE HEADER ============ -->
+    <header>
+        <div class="bar">
+            <a href="#"><img src="https://liiwaa-osb.github.io/AUB-OSB-CMS/images/logos/AUB+OSB-Merged-Logo-white.png"
+                    alt="AUB Olayan School of Business"></a>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false"
+                aria-controls="main-menu"><span></span><span></span><span></span></button>
+            <nav id="main-menu" aria-label="Main">
+                <a href="#" class="cur">Home</a>
+                <a href="#">Contact Us</a>
+            </nav>
+        </div>
+        <div class="reading-progress"><span class="reading-progress__bar" id="reading-progress-bar"></span></div>
+    </header>
+
+    <!-- ============ ARTICLE INTRO (title left, yellow block right) ============ -->
+    <section class="container article-intro">
+        <div class="article-intro__text">
+            <p class="article-intro__category">Finance · Policy</p>
+            <h1 class="article-intro__title">Lebanon's Financial Crisis</h1>
+            <div class="article-intro__meta">
+                <span>By <b>Mohammad Ibrahim Fheili</b></span>
+                <span><b>Executive-in-Residence &amp; Researcher</b></span>
+            </div>
+        </div>
+        <div class="article-intro__block">
+            <p class="article-intro__subtitle">When Delay Becomes Policy</p>
+        </div>
+    </section>
+
+    <!-- Image carousel (2 images) -->
+    <div class="container article-cover">
+        <div class="carousel" id="carousel" aria-roledescription="carousel" aria-label="Article images">
+            <div class="carousel__track" id="carousel-track">
+                <div class="carousel__slide" style="--slide-image: var(--banner-image-1)" role="group"
+                    aria-label="Image 1 of 2"></div>
+                <div class="carousel__slide" style="--slide-image: var(--banner-image-2)" role="group"
+                    aria-label="Image 2 of 2"></div>
+            </div>
+            <button class="carousel__button carousel__button--previous" id="carousel-previous"
+                aria-label="Previous image">&#8249;</button>
+            <button class="carousel__button carousel__button--next" id="carousel-next"
+                aria-label="Next image">&#8250;</button>
+            <div class="carousel__dots" id="carousel-dots"><button class="carousel__dot"
+                    aria-label="Go to image 1"></button><button class="carousel__dot"
+                    aria-label="Go to image 2"></button></div>
+        </div>
+    </div>
+
+    <!-- ============ ARTICLE: SIDEBAR + TEXT ============ -->
+    <section class="container article-section">
+        <div class="article-layout" id="article-layout">
+
+            <aside class="article-sidebar" aria-label="AI disclosure">
+                <div class="sidebar-section">
+                    <h4 class="sidebar-section__title">AI disclosure</h4>
+                    <p>Placeholder text: artificial intelligence was used to support language refinement, editing, and
+                        structural organization of this manuscript. The author reviewed, verified, and takes full
+                        responsibility for all content presented.</p>
+                </div>
+            </aside>
+
+            <main>
+                <article class="article-body">
+
+                    <div class="text-chunk">
+                        <p>Seven years after Lebanon's financial collapse, the most consequential decision was never
+                            voted on, announced, or written into any restructuring law. It was the decision, made
+                            repeatedly and by default, to let time pass without a fixed timetable for acknowledging
+                            losses. For bank boards, risk officers, and policymakers managing any distressed financial
+                            system, the lesson is blunt: delay is not a neutral holding pattern while a solution is
+                            worked out. Left unmanaged, delay becomes the mechanism that redistributes the losses.</p>
+                        <p>Much of the debate since 2019 has focused on how to label the crisis; is it banking,
+                            monetary,
+                            sovereign debt, or governance. That question matters less than it seems. A crisis can be
+                            systemic in its consequences, touching nearly every household and institution, without
+                            being systemic in its causes. The decisions that produced Lebanon's collapse, and the
+                            decisions on how to respond to it, sat with a narrow circle: the central bank, the executive
+                            and political authorities, supervisory bodies, and bank boards. Treating responsibility as
+                            evenly shared may be politically convenient, but it blurs the one distinction recovery
+                            actually depends on; between those who paid for the crisis and those who had the power to
+                            contain it.</p>
+                    </div>
+
+                    <div class="text-chunk">
+                        <p>What turned a banking crisis into a social one was the way Lebanon handled the losses after
+                            the collapse. While the authorities deferred a formal decision on who would bear the losses,
+                            households were already paying through reduced access to their savings, unfavorable
+                            withdrawal terms, and falling purchasing power. For a depositor who could withdraw from a
+                            restricted dollar account only in Lebanese pounds, the exchange rate applied to the
+                            withdrawal mattered as much as the amount shown on the statement. When that rate was below
+                            the market rate, the pounds received bought fewer dollars than the amount debited from the
+                            account. For a retiree drawing on a lifetime of savings to pay for food and medicine, that
+                            difference meant less money to meet expenses that could hardly wait. Inflation added
+                            pressure by reducing what lira savings and wages could buy. A household could face both
+                            problems at once: limited access to the savings it had built over years and a paycheck that
+                            covered less each month. The effects also extended beyond household budgets. As skilled
+                            workers left, Lebanon lost people it needed to sustain public services, run businesses, and
+                            carry out the reforms on which recovery depends.</p>
+                    </div>
+
+                    <!-- Image break (decorative): set --image-break in the tokens -->
+                    <div class="image-break" role="presentation"></div>
+
+                    <div class="text-chunk">
+                        <p>Behind this prolonged delay lay an implicit assumption: households would keep adjusting and
+                            depositors would lower their expectations. A new equilibrium has emerged, but at the cost of
+                            poverty, migration, and weaker institutions. Whatever stability now shows up in headline,
+                            indicators should not be mistaken for recovery. It is the arithmetic result of losses that
+                            were never resolved; they were only spread out and buried in other numbers.</p>
+                    </div>
+
+                    <!-- Accent section: the four changes (letters a–d are from the source) -->
+                    <div class="text-chunk accent-section">
+                        <p>None of this is inevitable, and none of it requires new legislation to start correcting. Four
+                            changes are within reach for anyone managing a distressed banking system:</p>
+                        <ol class="lettered-list">
+                            <li><span class="lettered-list__letter">a)</span>Put a date on loss recognition. An
+                                open-ended committee is itself a policy choice; it chooses delay. A fixed, public
+                                deadline for recognizing and booking losses removes the option of managing the crisis
+                                through inflation instead.</li>
+                            <li><span class="lettered-list__letter">b)</span>Make forensic audit part of the
+                                restructuring timeline, not an afterthought. Its value isn't retrospective bookkeeping;
+                                it is the institutional memory that prevents the same model from being repeated.
+                                Sequencing it after restructuring decisions have already been made defeats that
+                                purpose.</li>
+                            <li><span class="lettered-list__letter">c)</span>Take inflation and currency depreciation
+                                off the table as informal haircuts. If losses need to be allocated, allocate them
+                                explicitly on bank balance sheets, where they are visible and can be governed, not
+                                implicitly, through prices and exchange rates, where they cannot.</li>
+                            <li><span class="lettered-list__letter">d)</span>Communicate the loss-allocation
+                                methodology to depositors directly. Perceived and measured erosion diverge when no one
+                                explains how losses are being distributed, and that gap is itself a source of
+                                instability.</li>
+                        </ol>
+                    </div>
+
+                    <div class="text-chunk">
+                        <p>The size of Lebanon's losses will still need to be argued over. But the more urgent question,
+                            seven years in, is no longer “how large”; it is “acknowledged when, and by whom.” Every
+                            additional year without a deadline is not a delay of the decision. It is the decision,
+                            dressed up as the absence of one.</p>
+                    </div>
+                </article>
+            </main>
+        </div>
+    </section>
+
+    <!-- ============ RELATED ARTICLES (white background; copy an .article-card to add more) ============ -->
+    <section class="related-articles">
+        <div class="container">
+            <h2 class="related-articles__title">Keep reading</h2>
+            <div class="related-articles__grid">
+                <a class="article-card" href="#">
+                    <div class="article-card__image" style="--card-image: var(--placeholder-image-1)"></div>
+                    <div class="article-card__content">
+                        <small class="article-card__category">Strategy</small>
+                        <h3 class="article-card__title">Governing family businesses across generations</h3>
+                        <p class="article-card__excerpt">How boards balance loyalty, legacy, and performance.</p>
+                    </div>
+                </a>
+                <a class="article-card" href="#">
+                    <div class="article-card__image" style="--card-image: var(--placeholder-image-2)"></div>
+                    <div class="article-card__content">
+                        <small class="article-card__category">Leadership</small>
+                        <h3 class="article-card__title">Why middle managers decide whether change sticks</h3>
+                        <p class="article-card__excerpt">Lessons from organizations that transformed from within.</p>
+                    </div>
+                </a>
+                <a class="article-card" href="#">
+                    <div class="article-card__image" style="--card-image: var(--placeholder-image-3)"></div>
+                    <div class="article-card__content">
+                        <small class="article-card__category">Ethics</small>
+                        <h3 class="article-card__title">Building integrity into promotion systems</h3>
+                        <p class="article-card__excerpt">Practical indicators to spot risk before authority is granted.
+                        </p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="site-footer">
+        <div class="footer-bottom">
+            <ul class="social-links">
+                <li><a class="social-fb-icon" href="https://www.facebook.com/OSBAUB/" target="_blank" rel="noopener"
+                        aria-label="Facebook">&nbsp;</a></li>
+                <li><a class="social-tw-icon" href="https://twitter.com/aubosb" target="_blank" rel="noopener"
+                        aria-label="Twitter">&nbsp;</a></li>
+                <li><a class="social-in-icon"
+                        href="https://www.linkedin.com/company/aub-suliman-s-olayan-school-of-business-osb-/"
+                        target="_blank" rel="noopener" aria-label="LinkedIn">&nbsp;</a></li>
+                <li><a class="social-ig-icon" href="https://www.instagram.com/osb_aub/" target="_blank" rel="noopener"
+                        aria-label="Instagram">&nbsp;</a></li>
+                <li><a class="social-yt-icon" href="https://www.youtube.com/@AUBOSB" target="_blank" rel="noopener"
+                        aria-label="Youtube">&nbsp;</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <!-- ============ SCRIPT: reading progress bar + mobile menu + image carousel ============ -->
+    <script>
+        var progressBar = document.getElementById('reading-progress-bar');
+        var articleLayout = document.getElementById('article-layout');
+
+        function updateReadingProgress() {
+            var box = articleLayout.getBoundingClientRect();
+            var scrolled = -box.top + window.innerHeight * 0.2;
+            var total = box.height - window.innerHeight * 0.6;
+            var percent = Math.min(1, Math.max(0, scrolled / total)) * 100;
+            progressBar.style.width = percent + '%';
+        }
+        window.addEventListener('scroll', updateReadingProgress, { passive: true });
+        window.addEventListener('resize', updateReadingProgress);
+        updateReadingProgress();
+
+        // ---- Mobile menu: open / close ----
+        var menuToggle = document.getElementById('menu-toggle');
+        var mainMenu = document.getElementById('main-menu');
+        menuToggle.addEventListener('click', function () {
+            var isOpen = mainMenu.classList.toggle('is-open');
+            menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+        });
+
+        // ---- Image carousel: previous / next buttons, dots, and slow autoplay ----
+        var carouselTrack = document.getElementById('carousel-track');
+        var carouselDots = [].slice.call(document.querySelectorAll('.carousel__dot'));
+        var currentSlide = 0;
+
+        function showSlide(index) {
+            currentSlide = (index + carouselDots.length) % carouselDots.length;
+            carouselTrack.style.transform = 'translateX(-' + currentSlide * 100 + '%)';
+            carouselDots.forEach(function (dot, i) {
+                dot.setAttribute('aria-current', i === currentSlide ? 'true' : 'false');
+            });
+        }
+        document.getElementById('carousel-previous').addEventListener('click', function () { showSlide(currentSlide - 1); });
+        document.getElementById('carousel-next').addEventListener('click', function () { showSlide(currentSlide + 1); });
+        carouselDots.forEach(function (dot, i) { dot.addEventListener('click', function () { showSlide(i); }); });
+        showSlide(0);
+
+        var carouselElement = document.getElementById('carousel');
+        var autoplay = null;
+        function startAutoplay() { autoplay = setInterval(function () { showSlide(currentSlide + 1); }, 6000); }
+        function stopAutoplay() { clearInterval(autoplay); }
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            startAutoplay();
+            carouselElement.addEventListener('mouseenter', stopAutoplay);
+            carouselElement.addEventListener('mouseleave', startAutoplay);
+            carouselElement.addEventListener('focusin', stopAutoplay);
+        }
+    </script>
+
+</body>
+
+</html>
