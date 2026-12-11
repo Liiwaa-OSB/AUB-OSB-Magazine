@@ -41,7 +41,7 @@
             --layout-column-gap: 3rem;
             --article-box-padding: 2rem;
             --paragraph-spacing: 1.15rem;
-            --separator-thickness: 6px;
+            --separator-thickness: 1px;
 
             /* Carousel images (paths relative to this page) */
             --banner-image-1: url("images/AUB-OSB-The-Readers-Dialogue-Responsible-Leadership-Banner-1.jpg");
@@ -94,12 +94,10 @@
         .article-intro__subtitle {
             margin: 0 0 2rem;
             font-size: var(--font-size-subtitle);
-            font-style: italic;
             line-height: 1.4;
         }
 
         .article-intro__meta {
-            display: flex;
             flex-wrap: wrap;
             gap: 0.5rem 2rem;
             padding-top: 1.25rem;
@@ -117,9 +115,17 @@
             position: relative;
             overflow: hidden;
             height: clamp(240px, 34vw, 440px);
-            border-bottom: 10px solid var(--color-accent);
             background: #0f0f14;
         }
+
+        .carousel::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0; /* Change to 50% with transform: translateX(-50%) to center */
+  width: 50%; /* Set exact length (e.g., 50%, 60px, 4rem) */
+  border-bottom: 10px solid var(--color-accent);
+}
 
         .carousel__track {
             display: flex;
@@ -296,6 +302,11 @@
 
         .text-chunk p:last-child {
             margin-bottom: 0;
+        }
+
+        .border-none {
+            border: none;
+            padding-top: 0;
         }
 
         /* Section headings (bold in the source). No numbering. */
@@ -494,7 +505,7 @@
         <h1 class="article-intro__title">Responsible Leadership Beyond Ideal Conditions</h1>
         <p class="article-intro__subtitle">A closer look at how the UN Global Compact Network Lebanon turns global sustainability commitments into real impact</p>
         <div class="article-intro__meta">
-            <span>By <b>Deenah Fakhoury</b>, Executive Director, UN Global Compact Network Lebanon</span>
+            <span>By <b>Deenah Fakhoury</b>, Executive Director, UN Global Compact Network Lebanon</span><br>
             <span>Edited by <b>Najoua Zhar</b>, Research Associate</span>
         </div>
     </section>
@@ -567,7 +578,7 @@
                         <p>Peer learning also changes the conversation. When companies facing similar constraints openly compare what has worked, what has stalled, and why sustainability becomes less abstract. The lesson is simple: implementation becomes credible when companies can connect a global principle to a concrete decision, owner, target, and measure.</p>
                     </div>
 
-                    <div class="text-chunk">
+                    <div class="text-chunk border-none">
                         <h2>No Company Can Do It Alone: The Power of Collective Action</h2>
                         <p>In fragile contexts, no single actor can drive systemic change on its own. Partnerships between the private sector, government, academia, and civil society are not a nice addition — they are often the only way to get things done at scale.</p>
                         <p>Partnerships tend to work when they move past declarations and into actual joint work, with objectives specific enough that partners can be held accountable. Gathering companies around shared challenges — whether inclusion, climate, or governance — can break down silos and turn isolated wins into broader progress. These alliances allow companies to address challenges that exceed their individual capacity while contributing to solutions that can outlast any single initiative.</p>
@@ -593,7 +604,7 @@
                         <p>This path matters because it provides managers with a practical starting point, supported by relevant tools and resources to guide implementation. It also helps shift sustainability from a parallel program to an integral part of how the company is managed and operates.</p>
                     </div>
 
-                    <div class="text-chunk">
+                    <div class="text-chunk border-none">
                         <h2>Scaling Sustainability in Challenging Contexts</h2>
                         <p>Pilot initiatives are not hard to find. Sustained, scalable impact is much harder. Scaling is not mainly a resource problem — it requires organizational commitment that survives leadership transitions and external disruptions.</p>
                         <p>Initiatives that last tend to have KPIs tied to business performance rather than narrative reporting alone. They sit inside governance structures instead of running as separate programs. And they connect to national priorities — even in settings where the regulatory environment is patchy or under strain. In tough settings, leadership commitment and the ability to hold partners together over time are often the deciding factors. An initiative embedded in company systems, and connected to something larger, is far more likely to survive a management transition or an economic shock than one that depends on a single champion.</p>
@@ -619,7 +630,7 @@
     <!-- ============ RELATED ARTICLES (white background; copy an .article-card to add more) ============ -->
     <section class="related-articles">
         <div class="container">
-            <h2 class="related-articles__title">Keep reading</h2>
+            <h2 class="related-articles__title">You Might Be Interested In</h2>
             <div class="related-articles__grid">
                 <a class="article-card" href="#">
                     <div class="article-card__image" style="--card-image: var(--placeholder-image-1)"></div>

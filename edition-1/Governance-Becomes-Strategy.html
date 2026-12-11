@@ -90,10 +90,6 @@
             font-weight: 500;
         }
 
-        .article-cover {
-            margin-bottom: 3rem;
-        }
-
         .carousel {
             position: relative;
             overflow: hidden;
@@ -323,7 +319,7 @@
 
         .note-card {
             padding: 1.75rem 2rem;
-            border-top: 6px solid var(--color-accent);
+            border-top: 6px solid rgba(0,0,0,0.6);
             background: var(--color-page-background);
             font-size: 0.85rem;
             line-height: 1.5;
@@ -514,7 +510,9 @@
         <article id="article-layout">
 
             <!-- Opening section: image background (Banner-1) + 0.6 black overlay, bracket quote -->
-            <section class="section section--image" style="--section-image: var(--banner-image-2)">
+            <section class="section section--after-intro">
+                <div class="accent-stripe accent-stripe--intro" aria-hidden="true"></div>
+
                 <div class="intro-grid">
                     <div class="intro-grid__text cols-3">
                         <p>Many executives have invested significant time and resources in sustainability initiatives,
@@ -541,8 +539,7 @@
             </section>
 
             <!-- White section: stripe + first heading -->
-            <section class="section section--after-intro">
-                <div class="accent-stripe accent-stripe--intro" aria-hidden="true"></div>
+            <section class="section">
                 <div class="cols-3">
                     <h2>When does sustainability stop being symbolic?</h2>
                     <p>This question is particularly important in industries facing transition pressure. Energy,
@@ -705,7 +702,7 @@
     <!-- ============ RELATED ARTICLES (white background; copy an .article-card to add more) ============ -->
     <section class="related-articles">
         <div class="container">
-            <h2 class="related-articles__title">Keep reading</h2>
+            <h2 class="related-articles__title">You Might Be Interested In</h2>
             <div class="related-articles__grid">
                 <a class="article-card" href="#">
                     <div class="article-card__image" style="--card-image: var(--placeholder-image-1)"></div>

@@ -49,8 +49,6 @@
 
             /* Carousel + image-break images (paths relative to this page) */
             --banner-image-1: url("images/AUB-OSB-The-Readers-Dialogue-Lebanese-Financial-Crisis-Banner-1.jpg");
-            --banner-image-2: url("images/AUB-OSB-The-Readers-Dialogue-Lebanese-Financial-Crisis-Banner-2.jpg");
-            --image-break: var(--banner-image-2);
 
             /* Related-article placeholders (yellow): replace with url("your-image.jpg") */
             --placeholder-image-1: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23c9ccd6'/%3E%3Cstop offset='1' stop-color='%238b8fa0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='160' height='100' fill='url(%23a)'/%3E%3Crect x='20' y='55' width='120' height='8' fill='%233e3e4a'/%3E%3Ccircle cx='55' cy='38' r='11' fill='%23f4f4f8'/%3E%3Ccircle cx='105' cy='38' r='11' fill='%23e3e3ea'/%3E%3Crect x='42' y='50' width='26' height='6' fill='%23fcb216'/%3E%3C/svg%3E");
@@ -111,21 +109,7 @@
         }
 
         /* Yellow block: holds the subtitle and runs down over the top of the carousel */
-        .article-intro__block {
-            display: flex;
-            align-items: center;
-            margin-bottom: calc(var(--title-block-overlap) * -1);
-            padding: 2.5rem 2.25rem;
-            background: var(--color-accent);
-        }
-
-        .article-intro__subtitle {
-            margin: 0;
-            font-size: var(--font-size-subtitle);
-            font-weight: 500;
-            line-height: 1.2;
-            color: var(--color-on-accent);
-        }
+      
 
 
         /* ---------- 3. COVER CAROUSEL ---------- */
@@ -330,11 +314,6 @@
         /* ---------- 8. ACCENT SECTION (yellow background + lettered list) ---------- */
         .article-body .accent-section {
             column-count: 1;
-            margin-top: 2.5rem;
-            padding: 2.25rem 2rem;
-            border-top: 0;
-            background: var(--color-accent);
-            color: var(--color-on-accent);
         }
 
         .accent-section p {
@@ -351,12 +330,6 @@
             padding: 0;
             list-style: none;
             counter-reset: none;
-        }
-
-        .lettered-list li {
-            padding: 1.25rem 1.25rem 1.25rem 1.25rem;
-            background: rgba(255, 255, 255, 0.92);
-            color: #3e3e4a;
         }
 
         .lettered-list__letter {
@@ -474,10 +447,6 @@
                 gap: 0;
             }
 
-            .article-intro__block {
-                margin-bottom: 2rem;
-                padding: 1.75rem 1.5rem;
-            }
 
             .related-articles__grid,
             .lettered-list {
@@ -524,9 +493,6 @@
                 <span><b>Executive-in-Residence &amp; Researcher</b></span>
             </div>
         </div>
-        <div class="article-intro__block">
-            <p class="article-intro__subtitle">When Delay Becomes Policy</p>
-        </div>
     </section>
 
     <!-- Image carousel (2 images) -->
@@ -535,8 +501,6 @@
             <div class="carousel__track" id="carousel-track">
                 <div class="carousel__slide" style="--slide-image: var(--banner-image-1)" role="group"
                     aria-label="Image 1 of 2"></div>
-                <div class="carousel__slide" style="--slide-image: var(--banner-image-2)" role="group"
-                    aria-label="Image 2 of 2"></div>
             </div>
             <button class="carousel__button carousel__button--previous" id="carousel-previous"
                 aria-label="Previous image">&#8249;</button>
@@ -600,9 +564,6 @@
                             carry out the reforms on which recovery depends.</p>
                     </div>
 
-                    <!-- Image break (decorative): set --image-break in the tokens -->
-                    <div class="image-break" role="presentation"></div>
-
                     <div class="text-chunk">
                         <p>Behind this prolonged delay lay an implicit assumption: households would keep adjusting and
                             depositors would lower their expectations. A new equilibrium has emerged, but at the cost of
@@ -650,7 +611,7 @@
     <!-- ============ RELATED ARTICLES (white background; copy an .article-card to add more) ============ -->
     <section class="related-articles">
         <div class="container">
-            <h2 class="related-articles__title">Keep reading</h2>
+            <h2 class="related-articles__title">You Might Be Interested In</h2>
             <div class="related-articles__grid">
                 <a class="article-card" href="#">
                     <div class="article-card__image" style="--card-image: var(--placeholder-image-1)"></div>
