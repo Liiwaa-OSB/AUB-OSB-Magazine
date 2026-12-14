@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Beyond Survival - How L’Oréal Liban Turned Prolonged Crisis into Competitive Advantage</title>
+
+    <!-- Shared: brand tokens, base, header (menu), footer -->
+    <link rel="stylesheet" href="../css/main.css">
+    <!-- Shared: the common article design (edition-1) -->
+    <link rel="stylesheet" href="css/article.css">
+
+    <!-- This article only: tokens + unique designs (accent yellow #fcb216: focus outline; dark grey AI disclosure).
+         Banner images are set in the HTML (style="background-image: ...") so paths stay relative to this page. -->
+    <style>
+        /* ---------- ARTICLE TOKENS ---------- */
+        :root {
+            --color-accent: #fcb216;
+        }
+
+        /* ---------- UNIQUE: Emilie Wahab Harb's quotes in italic (the only italic text in the magazine) ---------- */
+        .quote {
+            font-style: italic;
+        }
+
+        /* ---------- UNIQUE: AI disclosure on dark grey ---------- */
+        .note-card--dark {
+            border-top-color: var(--color-accent);
+            background: #3e3e4a;
+            color: #ffffff;
+        }
+
+        .note-card--dark .note-card__title {
+            color: #ffffff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============ SITE HEADER ============ -->
+    <header>
+        <div class="bar">
+            <a href="../index.html"><img src="https://liiwaa-osb.github.io/AUB-OSB-CMS/images/logos/AUB+OSB-Merged-Logo-white.png"
+                    alt="AUB Olayan School of Business"></a>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false"
+                aria-controls="main-menu"><span></span><span></span><span></span></button>
+            <nav id="main-menu" aria-label="Main">
+                <a href="../index.html">Home</a>
+                <a href="contact-us.html">Contact Us</a>
+            </nav>
+        </div>
+        <div class="reading-progress"><span class="reading-progress__bar" id="reading-progress-bar"></span></div>
+    </header>
+
+    <!-- ============ ARTICLE INTRO: category, title (H1), subtitle, authors ============ -->
+    <section class="container article-intro">
+        <p class="article-intro__category">Beyond Survival</p>
+        <h1 class="article-intro__title">How L’Oréal Liban Turned Prolonged Crisis into Competitive Advantage</h1>
+        <div class="article-intro__authors">
+            <p class="author">
+                <span class="author__name">By <b>Nada Khaddage-Soboh</b></span>
+                <span class="author__role">Director, Center for Women in Business (CWiB)</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- ============ COVER: carousel (3 images). Arrows + dots are added by js/article.js ============ -->
+    <div class="container article-cover">
+        <div class="cover carousel" aria-roledescription="carousel" aria-label="Article images">
+            <div class="carousel__track">
+                <div class="carousel__slide" style="background-image: url('images/AUB-OSB-The-Readers-Dialogue-Beyond-Survival-Banner-1.jpg')"></div>
+                <div class="carousel__slide" style="background-image: url('images/AUB-OSB-The-Readers-Dialogue-Beyond-Survival-Banner-2.jpg')"></div>
+                <div class="carousel__slide" style="background-image: url('images/AUB-OSB-The-Readers-Dialogue-Beyond-Survival-Banner-3.jpg')"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ ARTICLE ============ -->
+    <main class="container article-main">
+        <article class="article-box" id="article">
+
+            <section class="article-section">
+                <div class="text-cols text-cols--3">
+                    <h2>When Crisis Became the New Normal</h2>
+                    <p class="article-lead">Beirut, late 2019. As protests filled the streets, banks closed their
+                        doors, and the Lebanese pound entered a historic freefall, the foundations of the country’s
+                        business environment began to unravel. What followed was not a single disruption but a
+                        succession of unprecedented crises—including financial collapse, the COVID-19 pandemic, the
+                        Beirut Port explosion, and successive regional conflicts—that fundamentally reshaped
+                        Lebanon’s economic and social landscape.</p>
+                    <p>For many multinational corporations, the response was predictable: reduce exposure,
+                        centralize decision-making, and protect short-term financial performance. Some downsized
+                        their operations, while others exited the market altogether.</p>
+                    <p>L’Oréal Liban chose a different path.</p>
+                    <p>Rather than asking how to survive the crisis, the company focused on a more ambitious
+                        question: How could it emerge stronger?</p>
+                    <p>That question shaped every strategic decision that followed.</p>
+                    <p>Drawing on a conversation with Emilie Wahab Harb, Managing Director of L’Oreal Liban, the
+                        article explores how the company sought to rethink how it competed, led and created value.
+                        <span class="quote">“L’Oréal has always believed in building for the long term. Throughout
+                        every stage of the crisis, we consciously chose long-term sustainability over short-term
+                        comfort.”</span></p>
+                    <p>This long-term perspective transformed crisis management from a defensive exercise into a
+                        strategic opportunity to strengthen the business for the future.</p>
+                </div>
+            </section>
+
+            <section class="article-section">
+                <div class="text-cols text-cols--3">
+                    <h2>Reinventing the Business for Uncertainty</h2>
+                    <p>Lebanon’s collapse demanded far more than operational adjustments or cost-cutting. The
+                        assumptions on which businesses had traditionally operated no longer held. Stability could
+                        no longer be expected, and established business models quickly became obsolete.</p>
+                    <p>For L’Oréal Liban, responding effectively required rethinking the organization from the
+                        ground up.</p>
+                    <p>As Emilie recalls:</p>
+                    <p class="quote">“To survive—and ultimately emerge stronger—we had to fundamentally rethink and
+                        rebuild our operations across three key pillars: our business model, our portfolio, and our
+                        route-to-consumer. We had to embrace our famous L’Oréal mantra to ‘seize what is starting,’
+                        even when what was starting felt incredibly chaotic.”</p>
+                    <p>Rather than preserving a model designed for predictable markets, the company deliberately
+                        redesigned its operations for uncertainty. Strategic decisions balanced immediate resilience
+                        with long-term competitiveness, ensuring that every response to today’s challenges also
+                        strengthened tomorrow’s position.</p>
+                    <p>This mindset accelerated one of the company’s most significant transformations: digital
+                        commerce.</p>
+                    <p>As consumer behavior shifted rapidly, L’Oréal Liban expanded its omnichannel capabilities and
+                        invested aggressively in e-commerce, transforming what had previously been a complementary
+                        sales channel into a strategic growth engine.</p>
+                    <p>As Emilie notes:</p>
+                    <p class="quote">“E-commerce grew from 5% of the business pre-crisis to 16% today.”</p>
+                    <p>What began as a response to disruption evolved into a lasting competitive advantage,
+                        enhancing both customer accessibility and organizational resilience.</p>
+                    <p>Yet the company’s transformation extended beyond operations. The prolonged crisis also
+                        reinforced L’Oréal’s understanding of the role beauty plays during times of uncertainty.</p>
+                    <p>As Emilie reflects:</p>
+                    <p class="quote">“Maintaining a skincare routine, coloring one’s hair, or wearing makeup was not
+                        an act of vanity. It was an act of resilience. Beauty is not a luxury reserved for good
+                        times. It is often most meaningful during difficult times.”</p>
+                    <p>In a society facing prolonged instability, beauty became more than consumption. It
+                        represented continuity, dignity, confidence, and hope—values closely aligned with L’Oréal’s
+                        purpose of empowering individuals through beauty.</p>
+                    <p>This alignment between commercial strategy and corporate purpose enabled the company to
+                        respond to changing market conditions without compromising its identity. Rather than viewing
+                        purpose as separate from performance, L’Oréal Liban demonstrated how a clearly articulated
+                        purpose can provide strategic direction precisely when uncertainty makes traditional
+                        planning impossible.</p>
+                </div>
+            </section>
+
+            <section class="article-section">
+                <div class="text-cols text-cols--3">
+                    <h2>Leadership Without a Playbook</h2>
+                    <p>As Lebanon’s economic, political, and social crises deepened, one reality became increasingly
+                        clear: traditional corporate playbooks were no longer relevant.</p>
+                    <p>As Emilie Wahab Harb explains,</p>
+                    <p class="quote">“The old business model was no longer viable.”</p>
+                    <p>Recognizing that local realities demanded local solutions, L’Oréal’s global leadership
+                        entrusted the Lebanese subsidiary with an exceptional degree of autonomy, empowering local
+                        leaders to make decisions based on rapidly changing market conditions rather than
+                        predetermined corporate guidelines.</p>
+                    <p>This trust fundamentally reshaped leadership.</p>
+                    <p>Rather than waiting for certainty, leaders acted decisively, continuously reassessing
+                        decisions as circumstances evolved. Agility became more than a leadership competency—it
+                        became the organization’s operating model.</p>
+                    <p>As Emilie observes,</p>
+                    <p class="quote">“Leaders are rewarded for adapting, not only optimizing. It was not a stable
+                        environment to work in.”</p>
+                    <p>This flexibility enabled L’Oréal Liban to respond quickly without losing sight of its
+                        long-term ambitions. While many organizations focused exclusively on short-term survival,
+                        the company deliberately balanced immediate resilience with future competitiveness.</p>
+                    <p>One of its most significant strategic decisions was to remain fully committed to Lebanon when
+                        many multinational corporations reconsidered their presence. Preserving more than
+                        twenty-five years of investment required redesigning the company’s operating model while
+                        maintaining confidence in the market’s long-term potential.</p>
+                    <p>L’Oréal Liban transitioned to a fully fresh-dollar operating framework, safeguarding
+                        financial sustainability while continuing to invest in innovation, product quality, and
+                        customer experience. At the same time, it reinforced its positioning as what Emilie
+                        describes as the “luxury of mass”—offering premium products that remained accessible to a
+                        broad consumer base despite unprecedented economic volatility.</p>
+                    <p>The company’s commitment extended beyond its own operations. Recognizing that its long-term
+                        success depended on the resilience of the broader ecosystem, L’Oréal Liban also had to
+                        consider how its decisions affected the partners on which its route-to-market depended.</p>
+                    <p>As Emilie explains,</p>
+                    <p class="quote">“We remained a reliable partner to distributors, pharmacists, salons, and
+                        retailers throughout the most difficult years of the crisis.”</p>
+                    <p>Maintaining these partnerships required difficult commercial decisions and disciplined
+                        financial management, but it reinforced something far more valuable than short-term
+                        performance: long-term trust.</p>
+                    <p>Equally important was L’Oréal’s continued investment in its Lebanese subsidiary. Unlike many
+                        multinational corporations that manage smaller markets remotely, L’Oréal maintained a fully
+                        operational local organization with hundreds of employees directly managing its
+                        route-to-market.</p>
+                    <p>As Emilie notes,</p>
+                    <p class="quote">“L’Oréal is one of the rare global giants that maintains a full-fledged local
+                        subsidiary with hundreds of employees directly managing our route-to-market.”</p>
+                    <p>This proximity enabled faster decision-making, deeper market understanding, and greater
+                        responsiveness to customers and partners. In an environment where conditions changed almost
+                        daily, local empowerment became a strategic advantage rather than simply an operational
+                        necessity.</p>
+                </div>
+            </section>
+
+            <section class="article-section">
+                <div class="text-cols text-cols--3">
+                    <h2>People as the Ultimate Competitive Advantage</h2>
+                    <p>If local autonomy strengthened the business, its people sustained it.</p>
+                    <p>Organizations rarely navigate prolonged crises successfully because they possess the most
+                        detailed contingency plans. More often, they succeed because they remain steadfast in their
+                        values when circumstances make doing so most difficult.</p>
+                    <p>For L’Oréal, that philosophy has long been reflected in the words of its founder, Eugène
+                        Schueller:</p>
+                    <p class="quote">“A company is not walls and machines, but people, people, and more people.”</p>
+                    <p>Throughout Lebanon’s successive crises, this principle guided leadership decisions and
+                        reinforced a culture that placed people at the center of the organization’s strategy.</p>
+                    <p>For Emilie Wahab Harb, this people-first philosophy is rooted in her own personal experience.
+                        Beginning her career on a factory floor and later becoming the youngest—and first woman—in
+                        the region to serve as Supply Chain and Plant Manager at Henkel shaped her belief that
+                        leadership is earned through competence, accountability, and results rather than
+                        hierarchy.</p>
+                    <p>As she reflects,</p>
+                    <p class="quote">“The only currency that truly matters is competence, commitment, and
+                        results.”</p>
+                    <p>That belief shaped how L’Oréal Liban responded during the crisis. Protecting people meant
+                        more than preserving jobs. It required transparent communication, sustained employee
+                        engagement, and reinforcing a shared sense of purpose despite prolonged uncertainty.</p>
+                    <p>The impact extended beyond employee retention. Rather than weakening under pressure, the
+                        organization’s culture grew stronger.</p>
+                    <p>As Emilie notes,</p>
+                    <p class="quote">“Employee engagement surveys showed continuous improvements in pride,
+                        engagement, and belonging throughout the crisis years.”</p>
+                    <p>Looking back, she believes the company’s greatest achievement was not simply safeguarding the
+                        business but preserving the people who made its success possible. She reflects:</p>
+                    <p class="quote">“Ultimately, we did not emerge stronger because we protected the business. We
+                        emerged stronger because we protected the people who made the business possible.”</p>
+                    <p>This commitment extended beyond the organization itself. Rather than reducing its social
+                        investments during one of Lebanon’s most challenging periods, L’Oréal Liban expanded
+                        initiatives supporting women’s economic empowerment, vocational training, and humanitarian
+                        relief.</p>
+                    <p>Through its Beauty for a Better Life program, the company continued equipping vulnerable
+                        women with employable skills while extending training opportunities to underserved
+                        communities across Lebanon. Following the Beirut Port explosion, it also mobilized emergency
+                        relief, encouraged employee volunteering, and strengthened partnerships supporting affected
+                        families and vulnerable communities.</p>
+                    <p>These initiatives reflected a broader conviction that commercial performance and social
+                        responsibility are mutually reinforcing rather than competing priorities.</p>
+                    <p>As Emilie explains, for L’Oréal Liban, resilience was built not only through financial
+                        discipline but also through the trust earned from employees, partners, consumers, and the
+                        communities it serves.</p>
+                </div>
+            </section>
+
+            <section class="article-section">
+                <div class="text-cols text-cols--3">
+                    <h2>Trust Beyond the Organization</h2>
+                    <p>While organizational culture strengthened resilience internally, trust proved equally
+                        important beyond the company’s boundaries.</p>
+                    <p>Throughout years of disruption, L’Oréal Liban consistently prioritized long-term
+                        relationships over short-term convenience. By remaining present, honoring commitments, and
+                        continuing to invest in partners despite extraordinary uncertainty, the company reinforced
+                        confidence across its entire ecosystem.</p>
+                    <p>For Emilie, trust became one of the organization’s most valuable strategic assets—not because
+                        it appeared on a balance sheet, but because it shaped every relationship upon which
+                        sustainable performance depended.</p>
+                    <p>Organizations do not build trust when conditions are favorable. They build it by
+                        demonstrating consistency when circumstances make consistency most difficult.</p>
+                    <p>By remaining committed to Lebanon, protecting relationships, and aligning its actions with
+                        its values, L’Oréal Liban transformed trust into a lasting competitive advantage that will
+                        continue to shape its future long after the crises themselves have passed.</p>
+                </div>
+            </section>
+
+            <section class="article-section">
+                <div class="text-cols text-cols--3">
+                    <h2>From Resilience to Competitive Advantage</h2>
+                    <p>Crises are often described as tests of leadership. Yet their greatest value lies elsewhere.
+                        They expose the assumptions on which organizations build their success, revealing which
+                        capabilities are genuinely resilient and which depend on stable conditions to survive.</p>
+                    <p>For L’Oréal Liban, Lebanon’s successive crises did far more than disrupt operations. They
+                        challenged the organization to rethink how it competed, how it led, and how it created value
+                        in an environment where uncertainty had become the norm.</p>
+                    <p>Looking back, Emilie Wahab Harb believes the experience fundamentally redefined the company’s
+                        understanding of resilience.</p>
+                    <p class="quote">“The resilience we built is no longer a defensive capability; it has become a
+                        competitive advantage.”</p>
+                    <p>That advantage did not emerge from a single strategic initiative. It was built through a
+                        series of deliberate decisions made consistently over time: remaining committed to Lebanon
+                        while others withdrew, empowering local leaders to make decisions close to the market,
+                        accelerating digital transformation, protecting employees during prolonged uncertainty,
+                        supporting business partners through financial hardship, and continuing to invest in
+                        communities despite unprecedented economic pressure.</p>
+                    <p>Taken together, these decisions strengthened far more than operational resilience. They
+                        reinforced organizational agility, deepened stakeholder trust, strengthened culture, and
+                        enhanced the company’s ability to compete under conditions where adaptability had become
+                        essential.</p>
+                    <p>Reflecting on these experiences, Emilie emphasizes that sustainable resilience is ultimately
+                        rooted in values rather than strategy alone.</p>
+                    <p class="quote">“Strategy helps organizations navigate crises, but values determine how they
+                        emerge from them. What endures is trust. And trust is built when leaders choose courage over
+                        comfort, action over hesitation, and integrity over convenience.”</p>
+                    <p>Throughout Lebanon’s years of disruption, those values consistently shaped L’Oréal Liban’s
+                        decisions. The result was an organization that not only preserved its market position but
+                        strengthened the confidence of its employees, consumers, retail partners, and the broader
+                        communities it serves.</p>
+                    <p>As Emilie reflects,</p>
+                    <p class="quote">“Staying present through Lebanon’s most difficult years earned us something
+                        that cannot be bought: the genuine loyalty of our retail partners, our consumers, and our
+                        teams. We are entering the future with confidence—not because the future is predictable, but
+                        because we have proven our ability to succeed when it is not.”</p>
+                    <p>Today, L’Oréal Liban stands as more than a successful multinational subsidiary. Its
+                        experience demonstrates how local leadership, empowered by trust and guided by purpose, can
+                        transform a subsidiary from an executor of global strategy into a source of innovation,
+                        learning, and organizational resilience for the wider enterprise.</p>
+                    <p>The lessons extend well beyond Lebanon. In an era marked by geopolitical instability,
+                        economic volatility, technological disruption, and accelerating uncertainty, resilience can
+                        no longer be understood as an organization’s ability to absorb shocks. Rather, it is its
+                        capacity to adapt, reinvent itself, and create value under continuously changing
+                        conditions.</p>
+                    <p>Perhaps this is why one final reflection from Emilie captures the essence of L’Oréal Liban’s
+                        journey more powerfully than any operational milestone or financial indicator:</p>
+                    <p class="quote">“Leadership is not measured by how you perform when conditions are favorable.
+                        It is measured by the choices you make when the pressure is greatest—and no one can tell you
+                        with certainty what comes next.”</p>
+                    <p>L’Oréal Liban’s experience ultimately reminds us that crises do not create great
+                        organizations, they reveal them. When leadership is anchored in purpose, people, trust, and
+                        the courage to adapt, disruption becomes more than a challenge to overcome. It becomes an
+                        opportunity to build enduring competitive advantage.</p>
+                </div>
+            </section>
+
+        </article>
+
+        <!-- ============ NOTES (references, AI disclosure, notes) ============ -->
+        <div class="article-notes">
+            <section class="note-card note-card--dark" aria-label="AI disclosure">
+                <h2 class="note-card__title">AI disclosure</h2>
+                <p>Artificial intelligence was used to support language refinement, editing, and structural
+                    organization of the article. The author reviewed, verified, and takes full responsibility for
+                    all content presented.</p>
+            </section>
+        </div>
+    </main>
+
+    <!-- ============ RELATED ARTICLES (same card design as the edition homepage) ============ -->
+    <section class="related-articles">
+        <div class="container">
+            <h2 class="related-articles__title">You Might Be Interested In</h2>
+            <div class="related-articles__grid">
+                <a class="article-card" href="Responsible-Leadership.html">
+                    <div class="article-card__image" style="background-image: url('images/AUB-OSB-The-Readers-Dialogue-Responsible-Leadership-Card.jpg')"></div>
+                    <div class="article-card__body">
+                        <small class="article-card__eyebrow">Leadership</small>
+                        <h3 class="article-card__title">Responsible Leadership Beyond Ideal Conditions</h3>
+                        <span class="article-card__author"><b>Deenah Fakhoury</b></span>
+                    </div>
+                </a>
+                <a class="article-card" href="Destructive-Leadership.html">
+                    <div class="article-card__image" style="background-image: url('images/AUB-OSB-The-Readers-Dialogue-Destructive-Leadership-Card.jpg')"></div>
+                    <div class="article-card__body">
+                        <small class="article-card__eyebrow">Destructive Leadership</small>
+                        <h3 class="article-card__title">The Silent Pandemic in Middle Eastern Organizations</h3>
+                        <span class="article-card__author"><b>Salma Maroun</b></span>
+                    </div>
+                </a>
+                <a class="article-card" href="Lebanese-Financial-Crisis.html">
+                    <div class="article-card__image" style="background-image: url('images/AUB-OSB-The-Readers-Dialogue-Lebanese-Financial-Crisis-Card.jpg')"></div>
+                    <div class="article-card__body">
+                        <small class="article-card__eyebrow">Lebanon’s Financial Crisis</small>
+                        <h3 class="article-card__title">Between Diagnosis and Accountability</h3>
+                        <span class="article-card__author"><b>Mohammad Ibrahim Fheili</b></span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ STICKY DOWNLOAD BUTTON (opens the PDF in a new tab) ============ -->
+    <a class="download-button" href="articles/AUB-OSB-The-Readers-Dialogue-Beyond-Survival.pdf" target="_blank" rel="noopener"
+        aria-label="Download article (PDF, opens in a new tab)">
+        <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M7 5.222V0h2v5.193l1.107-1.107L11.52 5.5 7.986 9.036 4.45 5.5l1.414-1.414L7 5.222zM16 11v5H0v-5h2v3h12v-3h2z"></path>
+        </svg>
+        <span>Download Article</span>
+    </a>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="site-footer">
+        <div class="footer-bottom">
+            <ul class="social-links">
+                <li><a class="social-fb-icon" href="https://www.facebook.com/OSBAUB/" target="_blank" rel="noopener"
+                        aria-label="Facebook">&nbsp;</a></li>
+                <li><a class="social-tw-icon" href="https://twitter.com/aubosb" target="_blank" rel="noopener"
+                        aria-label="Twitter">&nbsp;</a></li>
+                <li><a class="social-in-icon"
+                        href="https://www.linkedin.com/company/aub-suliman-s-olayan-school-of-business-osb-/"
+                        target="_blank" rel="noopener" aria-label="LinkedIn">&nbsp;</a></li>
+                <li><a class="social-ig-icon" href="https://www.instagram.com/osb_aub/" target="_blank" rel="noopener"
+                        aria-label="Instagram">&nbsp;</a></li>
+                <li><a class="social-yt-icon" href="https://www.youtube.com/@AUBOSB" target="_blank" rel="noopener"
+                        aria-label="Youtube">&nbsp;</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <!-- Shared: reading progress, mobile menu, carousel -->
+    <script src="js/article.js"></script>
+
+</body>
+
+</html>

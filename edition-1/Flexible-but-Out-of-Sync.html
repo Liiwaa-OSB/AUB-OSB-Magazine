@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>FLEXIBLE BUT OUT OF SYNC - A Case in the Spotlight</title>
+
+    <!-- Shared: brand tokens, base, header (menu), footer -->
+    <link rel="stylesheet" href="../css/main.css">
+    <!-- Shared: the common article design (edition-1) -->
+    <link rel="stylesheet" href="css/article.css">
+
+    <!-- This article only: tokens + unique designs (accent blue #325199: only the [ ] highlighted text).
+         Banner images are set in the HTML (style="background-image: ...") so paths stay relative to this page. -->
+    <style>
+        /* ---------- ARTICLE TOKENS ---------- */
+        :root {
+            --color-accent: #325199;
+        }
+
+        /* ---------- UNIQUE: perspective author line (spans both columns) ---------- */
+        .text-cols .perspective-author {
+            column-span: all;
+            margin-bottom: var(--heading-spacing);
+            font-weight: 700;
+            color: var(--color-heading);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============ SITE HEADER ============ -->
+    <header>
+        <div class="bar">
+            <a href="../index.html"><img src="https://liiwaa-osb.github.io/AUB-OSB-CMS/images/logos/AUB+OSB-Merged-Logo-white.png"
+                    alt="AUB Olayan School of Business"></a>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false"
+                aria-controls="main-menu"><span></span><span></span><span></span></button>
+            <nav id="main-menu" aria-label="Main">
+                <a href="../index.html">Home</a>
+                <a href="contact-us.html">Contact Us</a>
+            </nav>
+        </div>
+        <div class="reading-progress"><span class="reading-progress__bar" id="reading-progress-bar"></span></div>
+    </header>
+
+    <!-- ============ ARTICLE INTRO: category, title (H1), subtitle, authors ============ -->
+    <section class="container article-intro">
+        <p class="article-intro__category">FLEXIBLE BUT OUT OF SYNC</p>
+        <h1 class="article-intro__title">A Case in the Spotlight</h1>
+        <div class="article-intro__authors">
+            <p class="author">
+                <span class="author__name">By <b>Randa Salamoun</b></span>
+                <span class="author__role">Founding Director of The Case Hub</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- ============ COVER: carousel (2 images). Arrows + dots are added by js/article.js ============ -->
+    <div class="container article-cover">
+        <div class="cover carousel" aria-roledescription="carousel" aria-label="Article images">
+            <div class="carousel__track">
+                <div class="carousel__slide" style="background-image: url('images/AUB-OSB-The-Readers-Dialogue-Flexible-but-Out-of-Sync-Banner-1.jpg')"></div>
+                <div class="carousel__slide" style="background-image: url('images/AUB-OSB-The-Readers-Dialogue-Flexible-but-Out-of-Sync-Banner-2.jpg')"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ ARTICLE ============ -->
+    <main class="container article-main">
+        <article class="article-box" id="article">
+
+            <section class="article-section">
+                <div class="text-cols text-cols--2">
+                    <h2>Managing a Gybrid Team Under Pressure</h2>
+                    <p class="article-lead">On the morning of Thursday June 11th, 2026, Kamal, the manager of the
+                        Growth team at AICBB<sup>2</sup>, a Lebanese technology startup seeking growth capital,
+                        started reading the 30-plus messages he had received from his team. He saw panic, complaints
+                        and concerns regarding the ability to deliver a presentation to a potential investor on the
+                        following day. He faced a dilemma of how to intervene to support his hybrid team struggling
+                        with coordination under tight deadlines.</p>
+                </div>
+            </section>
+
+            <section class="article-section">
+                <div class="text-cols text-cols--2">
+                    <h2>AICBB’s Transition to Hybrid</h2>
+                    <p>As the team was growing and resources were limited, AICBB decided in January to shift from
+                        the traditional office-based attendance model to hybrid operations. While employees welcomed
+                        the shift to a more flexible approach to working, job satisfaction and work-related
+                        interactions have steadily declined since its implementation. Calls were not always picked
+                        up, online messages were misunderstood, and tasks were delayed; keeping track of employee
+                        availability and progress became increasingly difficult. The usual Monday rituals of
+                        gathering over coffee disintegrated, as some employees were opting for work from home on
+                        Mondays.</p>
+                    <p>The transition to hybrid work reshaped traditional work patterns and norms. Working hours
+                        extended, staff often felt the need to remain available after hours and on weekends, and new
+                        practices emerged among managers. Managers would pass by each other’s offices and brag, “I
+                        left the office at midnight yesterday!” Such remarks were not uncommon, with managers
+                        sharing and comparing long working hours as informal markers of commitment. “How late did
+                        you work last night?” became a common question they asked each other in the mornings. Amid
+                        this culture, many found themselves unable to distinguish where work ended, and where life
+                        began.</p>
+                </div>
+            </section>
+
+            <section class="article-section">
+                <div class="text-cols text-cols--2">
+                    <h2>Two days earlier</h2>
+                    <p>On the afternoon of Tuesday June 9th, Rima, the lead for customer acquisition, was frantic.
+                        The previous day, the team received an urgent assignment to prepare a presentation for a
+                        meeting with a potential investor scheduled for Friday. Although she was keeping herself
+                        busy shuffling papers, reviewing slides, updating financial plans, and milling about the
+                        office, her work did not lead to meaningful progress. She needed her colleagues to agree on
+                        a work plan, but the team was in disarray. Samer, the lead on revenue expansion, who usually
+                        sat at her left, had not returned from his lunch break. Leen, the data analyst, was working
+                        from home that day. Their manager, Kamal, despite being frequently present at the office,
+                        had been busy negotiating with a potential customer, making it difficult to get in touch
+                        with him.</p>
+                </div>
+            </section>
+
+            <section class="article-section">
+                <div class="text-cols text-cols--2">
+                    <h2>The Upcoming Deadline</h2>
+                    <p>On Wednesday June 10th, at 9 a.m., Kamal had asked the team to hand him the first draft of
+                        the presentation by end of day for review ahead of the investor meeting. The request took
+                        them by surprise. They had a long way to go as they were still figuring out responsibilities
+                        and workflow. At that point, Rima asked the rest of the group to work from the office until
+                        Friday to facilitate cooperation, which led to additional tensions. Samer and Leen both
+                        preferred to work from home to avoid commuting and benefit from a quieter work environment.
+                        As a result, Rima resorted to continuous check-ins with them using the company communication
+                        platform as well as calling their personal phones at odd times to make sure they were
+                        working. When she noticed that they were not responding to her, she called Kamal to inform
+                        him of the failing group dynamics. But he did not pick up Rima’s call either, so she left
+                        him multiple update messages. As 5 p.m. inched closer, Rima’s anxiety was at an all-time
+                        high. She glanced at the clock, thought to herself, “it’s going to be a long night”, and
+                        proceeded with the work on her own, while Samer, Leen and Kamal were unreachable.</p>
+                    <p>At 7 p.m. that Wednesday, while still in a client meeting, Kamal had glanced at his phone to
+                        see a long list of missed calls and text messages from his team. As he could not afford the
+                        distraction, he turned his phone over, and he decided to leave the messages for the next
+                        morning. “They have all the flexibility in the world. I wish I had such a laid-back manager…
+                        What more do they need from me to get the work done?” he thought to himself feeling
+                        frustrated.</p>
+                </div>
+            </section>
+
+            <section class="article-section">
+                <div class="text-cols text-cols--2">
+                    <h2>Kamal’s Dilemma</h2>
+                    <p>Thursday morning came around and Kamal gave his attention to his team’s messages. He saw
+                        panicked messages from Rima, but also complaints from Samer and Leen that Rima had been
+                        pestering them. For a moment, Kamal wondered if he had contributed to the fragmentation of
+                        his team. He had been busy negotiating with a potential customer and had lost precious time,
+                        leaving them only a few days to prepare a pitch that could influence the startup’s future.
+                        With the presentation approaching and the startup’s future at stake, Kamal sighed and tried
+                        to regain focus: “How can I intervene to solve my team’s fragmented coordination and
+                        declining performance?”</p>
+                </div>
+            </section>
+
+            <section class="article-section">
+                <div class="text-cols text-cols--2">
+                    <h2>The author’s perspective</h2>
+                    <p class="perspective-author">Dr. Nathalie Saade | Assistant Professor of Work and Organization
+                        | Olayan School of Business</p>
+                    <p>While this challenge appears to be Kamal’s alone, it is multi-layered and rooted in the
+                        design of the newly adopted hybrid work. Clear expectations around presence and availability
+                        eroded. Communication breakdowns within and across units compounded the problem. Facing
+                        ambiguity around availability, managers responded with overcommitment. Kamal, as a middle
+                        manager, got caught up in the same culture of long hours and visibility. Impression
+                        management of this kind carries real costs: at the individual level, it breeds stress and
+                        burnout; at the group and organizational levels, it pressures workers to mimic attendance
+                        behaviors, while those who cannot are more likely to be penalized in performance
+                        evaluations. Over time, it strains group dynamics, fuels conflict and undermines
+                        organizational performance.</p>
+                    <p>The deeper question is organizational. Has the organization assessed psychosocial risks in
+                        the work environment and taken steps to manage them? Has the design of the hybrid work model
+                        accounted for clear roles, availability expectations, communication practices, in-person
+                        connection and results-based performance evaluation?</p>
+                    <figure class="bracket-quote">
+                        <p>A healthy psychosocial work environment creates conditions for managers to lead
+                            effectively, with positive effects cascading to their teams.</p>
+                    </figure>
+                    <p>But the team is embedded in these organizational dynamics, and Kamal’s intervention is
+                        urgent. As manager, he can act as a buffer against the stress the work design has placed on
+                        his team, while also addressing the conflict. So far, Kamal’s approach has been to grant
+                        autonomy and let the rest resolve itself - an approach insufficient for this setting.
+                        Applying self-determination theory, autonomy alone is not enough; competence and connection
+                        are just as significant, and both have been neglected with the shift in work design. In a
+                        hybrid setting, these three psychological needs require a more intentional strategy to
+                        build, monitor, and sustain. Kamal can start by being more meaningfully present, clarifying
+                        roles, and creating opportunities for shared rhythms and team cohesion.</p>
+                </div>
+            </section>
+
+            <section class="article-section">
+                <div class="text-cols text-cols--2">
+                    <h2>The practitioner’s perspective</h2>
+                    <p class="perspective-author">Hala Achkar Slaiby | Founder and Managing Partner | People &amp;
+                        Co</p>
+                    <p>Kamal should have seen this coming long before the presentation forced his hand. Flexibility
+                        did not fragment his team; habit did. When the office emptied, he kept the old coordination
+                        reflexes, assuming proximity would keep holding things together. It did not. Hybrid rarely
+                        fails on its own; it fails when a team adopts a new operating context without redesigning
+                        collaboration practices.</p>
+                    <p>First things first: the deadline. Kamal should separate shipping the presentation from fixing
+                        the culture – conflating the two will likely sink both. To tackle the deck, he should run a
+                        deliberate sprint: name one owner, agree on what ‘done’ looks like, and work backwards from
+                        the deadline. With this, a few habits will help keep things on track: a short daily
+                        stand-up, one visible source of truth, one focused in-person session for the
+                        high-interdependence tasks where remote friction would cost the most, and clear links
+                        between deliverables and accountability. Reliability under pressure will start repairing
+                        trust.</p>
+                    <p>Then Kamal should redesign both the coordination and the relational dimensions. Rather than
+                        imposing rules, he should co-create working agreements to improve coordination – missed
+                        calls, misread messages, unclear availability, slipping tasks – and define response norms by
+                        channel, decision rights, and a light agile cadence. To repair the relational dimension, he
+                        should anchor one or two intentional in-person days and rebuild psychological safety by
+                        coaching the team to read intent generously before reacting.</p>
+                    <figure class="bracket-quote">
+                        <p>A hybrid work policy creates the baseline for a healthy work environment but cannot
+                            repair the trust and rhythm a team has lost. The deeper shift is in the work design:
+                            Kamal's real work is to rethink the conditions for collaboration, not to manage
+                            presence.</p>
+                    </figure>
+                    <p>The sprint towards the deadline is the first step of the redesign, not a detour from it. The
+                        redesign that follows is where lasting change takes hold.</p>
+                </div>
+            </section>
+
+        </article>
+
+        <!-- ============ NOTES (references, AI disclosure, notes) ============ -->
+        <div class="article-notes">
+            <section class="note-card" aria-label="Notes">
+                <h2 class="note-card__title">Notes</h2>
+                <ol>
+                    <li>Short fictional case developed for illustration of common managerial dilemmas.</li>
+                    <li>Fictional startup company, used to set the context for a common managerial dilemma.</li>
+                </ol>
+            </section>
+        </div>
+    </main>
+
+    <!-- ============ RELATED ARTICLES (same card design as the edition homepage) ============ -->
+    <section class="related-articles">
+        <div class="container">
+            <h2 class="related-articles__title">You Might Be Interested In</h2>
+            <div class="related-articles__grid">
+                <a class="article-card" href="Destructive-Leadership.html">
+                    <div class="article-card__image" style="background-image: url('images/AUB-OSB-The-Readers-Dialogue-Destructive-Leadership-Card.jpg')"></div>
+                    <div class="article-card__body">
+                        <small class="article-card__eyebrow">Destructive Leadership</small>
+                        <h3 class="article-card__title">The Silent Pandemic in Middle Eastern Organizations</h3>
+                        <span class="article-card__author"><b>Salma Maroun</b></span>
+                    </div>
+                </a>
+                <a class="article-card" href="AI-in-the-Interview-Room.html">
+                    <div class="article-card__image" style="background-image: url('images/AUB-OSB-The-Readers-Dialogue-Ai-in-the-Interview-Room-Card.jpg')"></div>
+                    <div class="article-card__body">
+                        <small class="article-card__eyebrow">AI in the Interview Room</small>
+                        <h3 class="article-card__title">Is It the Application or the Chatbot?</h3>
+                        <span class="article-card__author"><b>Yousra Chebbo</b></span>
+                    </div>
+                </a>
+                <a class="article-card" href="Execuitve-Education.html">
+                    <div class="article-card__image" style="background-image: url('images/AUB-OSB-The-Readers-Dialogue-Execuitve-Education-Card.jpg')"></div>
+                    <div class="article-card__body">
+                        <small class="article-card__eyebrow">Executive Education</small>
+                        <h3 class="article-card__title">A Business Imperative</h3>
+                        <span class="article-card__author"><b>Gary Saliba</b></span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ STICKY DOWNLOAD BUTTON (opens the PDF in a new tab) ============ -->
+    <a class="download-button" href="articles/AUB-OSB-The-Readers-Dialogue-Flexible-but-Out-of-Sync.pdf" target="_blank" rel="noopener"
+        aria-label="Download article (PDF, opens in a new tab)">
+        <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M7 5.222V0h2v5.193l1.107-1.107L11.52 5.5 7.986 9.036 4.45 5.5l1.414-1.414L7 5.222zM16 11v5H0v-5h2v3h12v-3h2z"></path>
+        </svg>
+        <span>Download Article</span>
+    </a>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="site-footer">
+        <div class="footer-bottom">
+            <ul class="social-links">
+                <li><a class="social-fb-icon" href="https://www.facebook.com/OSBAUB/" target="_blank" rel="noopener"
+                        aria-label="Facebook">&nbsp;</a></li>
+                <li><a class="social-tw-icon" href="https://twitter.com/aubosb" target="_blank" rel="noopener"
+                        aria-label="Twitter">&nbsp;</a></li>
+                <li><a class="social-in-icon"
+                        href="https://www.linkedin.com/company/aub-suliman-s-olayan-school-of-business-osb-/"
+                        target="_blank" rel="noopener" aria-label="LinkedIn">&nbsp;</a></li>
+                <li><a class="social-ig-icon" href="https://www.instagram.com/osb_aub/" target="_blank" rel="noopener"
+                        aria-label="Instagram">&nbsp;</a></li>
+                <li><a class="social-yt-icon" href="https://www.youtube.com/@AUBOSB" target="_blank" rel="noopener"
+                        aria-label="Youtube">&nbsp;</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <!-- Shared: reading progress, mobile menu, carousel -->
+    <script src="js/article.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Contact Us – The Readers Dialogue</title>
+
+    <!-- Shared: brand tokens, base, header (menu), footer: same as the article pages -->
+    <link rel="stylesheet" href="../css/main.css">
+
+    <!-- This page only: small hero + contact details -->
+    <style>
+        /* ---------- PAGE: short page, so the footer is pushed to the bottom of the screen ---------- */
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .contact {
+            flex: 1;
+        }
+
+        /* ---------- HERO: smaller than the homepage hero; image + dark overlay + title ---------- */
+        .contact-hero {
+            position: relative;
+            display: flex;
+            align-items: center;
+            height: 35vh;
+            min-height: 220px;
+            /* DUMMY IMAGE: replace images/contact-hero.jpg with the final photo */
+            background: #0f0f14 url("images/contact-hero.jpg") center / cover no-repeat;
+        }
+
+        .contact-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.6), rgba(5, 5, 5, 0.7));
+        }
+
+        .contact-hero__content {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+
+        .contact-hero__title {
+            margin: 0;
+            font-size: clamp(2rem, 4.4vw, 3rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.01em;
+            text-transform: uppercase;
+            color: #fff;
+        }
+
+        /* ---------- CONTACT DETAILS: three cards ---------- */
+        .contact {
+            padding: 4rem 0 5rem;
+            background: var(--color-page-background);
+        }
+
+        .contact__grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin: 0;
+        }
+
+        .contact-item {
+            padding: 1.75rem 2rem;
+            border: 1px solid var(--color-border);
+            border-top: 6px solid var(--color-primary);
+            border-radius: var(--radius-medium);
+        }
+
+        .contact-item__icon {
+            display: block;
+            width: 28px;
+            height: 28px;
+            margin-bottom: 1rem;
+            fill: var(--color-primary);
+        }
+
+        .contact-item dt {
+            margin: 0 0 0.35rem;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-primary);
+        }
+
+        .contact-item dd {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 500;
+            line-height: 1.5;
+            color: var(--color-heading);
+            overflow-wrap: anywhere;
+        }
+
+        .contact-item a {
+            color: inherit;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+        }
+
+        .contact-item a:focus-visible {
+            outline: 3px solid var(--color-primary);
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 860px) {
+            .contact__grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-hero {
+                height: 25vh;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============ SITE HEADER ============ -->
+    <header>
+        <div class="bar">
+            <a href="../index.html"><img src="https://liiwaa-osb.github.io/AUB-OSB-CMS/images/logos/AUB+OSB-Merged-Logo-white.png"
+                    alt="AUB Olayan School of Business"></a>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false"
+                aria-controls="main-menu"><span></span><span></span><span></span></button>
+            <nav id="main-menu" aria-label="Main">
+                <a href="../index.html">Home</a>
+                <a href="contact-us.html" class="cur" aria-current="page">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============ HERO ============ -->
+    <section class="contact-hero">
+        <div class="container contact-hero__content">
+            <h1 class="contact-hero__title">Contact Us</h1>
+        </div>
+    </section>
+
+    <!-- ============ CONTACT DETAILS ============ -->
+    <main class="contact">
+        <div class="container">
+            <dl class="contact__grid">
+                <div class="contact-item">
+                    <dt>
+                        <svg class="contact-item__icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"></path>
+                        </svg>
+                        Location
+                    </dt>
+                    <dd>Olayan School of Business (OSB), AUB</dd>
+                </div>
+                <div class="contact-item">
+                    <dt>
+                        <svg class="contact-item__icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"></path>
+                        </svg>
+                        Email
+                    </dt>
+                    <!-- DUMMY: replace with the real email (in the href and the text) -->
+                    <dd><a href="mailto:loremipsum@email.com">loremipsum@email.com</a></dd>
+                </div>
+                <div class="contact-item">
+                    <dt>
+                        <svg class="contact-item__icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"></path>
+                        </svg>
+                        Phone
+                    </dt>
+                    <!-- DUMMY: replace with the real number; then make it a link: <a href="tel:+961XXXXXXXX,XXX">…</a> -->
+                    <dd>+961XXXXXXXX ext XXX</dd>
+                </div>
+            </dl>
+        </div>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="site-footer">
+        <div class="footer-bottom">
+            <ul class="social-links">
+                <li><a class="social-fb-icon" href="https://www.facebook.com/OSBAUB/" target="_blank" rel="noopener"
+                        aria-label="Facebook">&nbsp;</a></li>
+                <li><a class="social-tw-icon" href="https://twitter.com/aubosb" target="_blank" rel="noopener"
+                        aria-label="Twitter">&nbsp;</a></li>
+                <li><a class="social-in-icon"
+                        href="https://www.linkedin.com/company/aub-suliman-s-olayan-school-of-business-osb-/"
+                        target="_blank" rel="noopener" aria-label="LinkedIn">&nbsp;</a></li>
+                <li><a class="social-ig-icon" href="https://www.instagram.com/osb_aub/" target="_blank" rel="noopener"
+                        aria-label="Instagram">&nbsp;</a></li>
+                <li><a class="social-yt-icon" href="https://www.youtube.com/@AUBOSB" target="_blank" rel="noopener"
+                        aria-label="Youtube">&nbsp;</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <!-- Shared: mobile menu -->
+    <script src="js/article.js"></script>
+
+</body>
+
+</html>

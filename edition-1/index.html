@@ -5,432 +5,283 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>The Readers Dialogue – Issue No. 1 | 2026</title>
+
+    <!-- Shared: brand tokens, base, header (menu), footer: same as the article pages -->
+    <link rel="stylesheet" href="../css/main.css">
+
+    <!-- This page only: video hero + article cards -->
     <style>
-        :root {
-            --p: #840132;
-            --pd: #5f0126;
-            --g: linear-gradient(135deg, #840132, #5f0126);
-            --ink: #0f0f14;
-            --body: #3e3e4a;
-            --s1: #f4f4f8;
-            --s2: #faf9f6;
-            --bg: #fff;
-            --acc: #fcb017;
-            --line: #e3e3ea;
-            --r: .5rem;
-            --sh: 0 30px 70px -35px rgba(0, 0, 0, .6);
-            --e: cubic-bezier(.16, 1, .3, 1);
-            --w: 1200px;
-            box-sizing: border-box;
-            padding-top: env(safe-area-inset-top, 0px);
-            padding-bottom: env(safe-area-inset-bottom, 0px)
-        }
-
-        @media (prefers-color-scheme:dark) {
-            :root:not([data-theme="light"]) {
-                --ink: #f4f4f8;
-                --body: #c5c5d0;
-                --s1: #1a1a22;
-                --s2: #15151b;
-                --bg: #0f0f14;
-                --line: #2a2a34
-            }
-        }
-
-        * {
-            box-sizing: border-box
-        }
-
-        body {
-            margin: 0;
-            background: var(--bg);
-            color: var(--body);
-            font: 400 1rem/1.75 Roboto, system-ui, -apple-system, "Segoe UI", sans-serif
-        }
-
-        header {
-            position: sticky;
-            top: env(safe-area-inset-top, 0px);
-            z-index: 20;
-            background: var(--g)
-        }
-
-        .bar,
-        .wrap {
-            max-width: var(--w);
-            margin: 0 auto;
-            padding-left: 1.5rem;
-            padding-right: 1.5rem
-        }
-
-        .bar {
+        /* ---------- HERO: background video + dark overlay + magazine logo (middle left) ---------- */
+        .hero {
+            position: relative;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            height: 94px
-        }
-
-        .bar img {
-            height: 70px;
-            width: auto;
-            display: block
-        }
-
-        nav a {
-            color: #ffffffcc;
-            text-decoration: none;
-            font-size: 1rem;
-            margin-left: 1.75rem;
-            transition: color .4s var(--e)
-        }
-
-        nav a:hover {
-            color: #fff
-        }
-
-        a:focus-visible {
-            outline: 3px solid var(--p);
-            outline-offset: 3px
-        }
-
-        .bar nav a.cur {
-            color: #fff;
-            border-bottom: 2px solid #fff;
-            padding-bottom: 4px
-        }
-
-        .hero {
-            color: #fff;
-            padding: 5.5rem 0;
-            background-image: linear-gradient(135deg, rgba(10, 10, 10, .6), rgba(5, 5, 5, .7)), url("https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=1800&q=70"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230f0f14'/%3E%3Cstop offset='1' stop-color='%233e3e4a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='160' height='100' fill='url(%23g)'/%3E%3Crect x='16' y='60' width='20' height='30' fill='%23c9ccd6'/%3E%3Crect x='46' y='44' width='20' height='46' fill='%23fff' fill-opacity='.7'/%3E%3Crect x='76' y='26' width='20' height='64' fill='%23c9ccd6' fill-opacity='.8'/%3E%3C/svg%3E");
-            background-size: cover;
-            background-position: center;
             height: 60vh;
+            overflow: hidden;
+            background: #0f0f14;
         }
 
-        .hero h1 {
-            font-weight: 500;
-            font-size: clamp(2rem, 4.4vw, 3rem);
-            line-height: 1.1;
-            letter-spacing: -.01em;
-            color: #fff;
-            margin: 0 0 1rem
+        .hero__video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
-        .hero p {
-            margin: 0 0 1.75rem;
-            color: #ffffffd9;
-            max-width: 34rem
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.6), rgba(5, 5, 5, 0.7));
         }
 
-        .hero .by {
-            font-size: .9375rem;
-            color: #ffffffb3;
-            margin-bottom: 2rem
+        .hero__content {
+            position: relative;
+            z-index: 1;
+            width: 100%;
         }
 
-        .btn {
-            display: inline-block;
-            padding: .75rem 1.75rem;
-            border-radius: 100px;
-            background: #fff;
-            color: var(--p);
-            font-weight: 500;
-            text-decoration: none;
-            transition: transform .5s var(--e), box-shadow .5s var(--e)
+        .hero__title {
+            margin: 0;
         }
 
-        .btn:hover,
-        .btn:focus-visible {
-            transform: translateY(-2px);
-            box-shadow: var(--sh)
+        .hero__logo {
+            display: block;
+            width: min(420px, 70vw);
+            height: auto;
         }
 
-        .list {
+        /* ---------- ARTICLE CARDS ---------- */
+        .article-list {
             padding: 3.5rem 0 5rem;
-            background: var(--bg)
+            background: var(--color-page-background);
         }
 
         .grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem
+            gap: 1.5rem;
         }
 
         .card {
-            background: var(--bg);
-            border-radius: var(--r);
-            overflow: hidden;
-            text-decoration: none;
-            color: inherit;
-            border: 1px solid var(--line);
             display: flex;
             flex-direction: column;
-            transition: box-shadow .6s var(--e), transform .6s var(--e)
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-medium);
+            background: var(--color-page-background);
+            color: inherit;
+            text-decoration: none;
+            transition: box-shadow 0.6s var(--ease-signature), transform 0.6s var(--ease-signature);
         }
 
         .card:hover,
         .card:focus-visible {
-            box-shadow: var(--sh);
-            transform: translateY(-3px)
+            transform: translateY(-3px);
+            box-shadow: 0 30px 70px -35px rgba(0, 0, 0, 0.6);
         }
 
+        .card:focus-visible {
+            outline: 3px solid var(--color-primary);
+            outline-offset: 3px;
+        }
+
+        /* Card image: images/AUB-OSB-The-Readers-Dialogue-<slug>-Card.jpg */
         .card .t {
-            aspect-ratio: 16/10;
+            aspect-ratio: 16 / 10;
+            background-color: var(--color-border);
+            background-position: center;
             background-size: cover;
-            background-position: center
         }
 
         .card .b {
-            padding: 1.5rem;
             display: flex;
+            flex: 1;
             flex-direction: column;
-            flex: 1
+            padding: 1.5rem;
         }
 
+        /* Eyebrow */
         .card small {
-            color: var(--p);
-            font-size: .8125rem;
+            font-size: 0.8125rem;
             font-weight: 500;
-            letter-spacing: .06em;
+            line-height: 1.4;
+            letter-spacing: 0.06em;
             text-transform: uppercase;
-            line-height: 1.4
+            color: var(--color-primary);
         }
 
+        /* Title */
         .card h3 {
-            margin: .5rem 0 1.25rem;
+            margin: 0.5rem 0 1.25rem;
             font-size: 1.1875rem;
-            line-height: 1.4;
             font-weight: 700;
-            color: var(--ink)
+            line-height: 1.4;
+            color: var(--color-heading);
+        }
+
+        /* Author */
+        .card .m {
+            margin-top: auto;
+            font-size: 0.9375rem;
+            line-height: 1.4;
+            color: var(--color-text);
         }
 
         .card .m b {
-            color: var(--ink);
-            font-weight: 500
+            font-weight: 500;
+            color: var(--color-heading);
         }
 
-        .card .m {
-            margin-top: auto;
-            line-height: 1.4;
-            font-size: .9375rem;
-            color: var(--body)
-        }
-
-        footer {
-            background: var(--g)
-        }
-
-        .footer-bottom {
-            background: #00000033;
-            padding: 1.25rem 1.5rem
-        }
-
-        .social-links {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            gap: .75rem
-        }
-
-        .social-links a {
-            display: block;
-            width: 44px;
-            height: 44px;
-            border-radius: 100px;
-            background: center/20px no-repeat;
-            transition: background-color .4s var(--e)
-        }
-
-        .social-links a:hover,
-        .social-links a:focus-visible {
-            background-color: #ffffff26
-        }
-
-        .social-fb-icon {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z'/%3E%3C/svg%3E")
-        }
-
-        .social-tw-icon {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z'/%3E%3C/svg%3E")
-        }
-
-        .social-in-icon {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z'/%3E%3C/svg%3E")
-        }
-
-        .social-ig-icon {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='4' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='17.5' cy='6.5' r='1.3' fill='%23fff'/%3E%3C/svg%3E")
-        }
-
-        .social-yt-icon {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z'/%3E%3C/svg%3E")
-        }
-
-        @media(max-width:980px) {
+        @media (max-width: 980px) {
             .grid {
-                grid-template-columns: 1fr 1fr
+                grid-template-columns: 1fr 1fr;
             }
         }
 
-        @media(max-width:860px) {
-            nav {
-                display: none
-            }
-
+        @media (max-width: 860px) {
             .hero {
-                padding: 3.5rem 0;
                 height: 35vh;
             }
         }
 
-        @media(max-width:600px) {
+        @media (max-width: 600px) {
             .grid {
-                grid-template-columns: 1fr
+                grid-template-columns: 1fr;
             }
 
             .card h3 {
-                font-size: 1.125rem
+                font-size: 1.125rem;
             }
-        }
-
-        @media(prefers-reduced-motion:reduce) {
-            * {
-                transition: none !important
-            }
-        }
-
-        header a:focus-visible,
-        .hero a:focus-visible,
-        footer a:focus-visible {
-            outline-color: #fff
         }
     </style>
 </head>
 
 <body>
+
+    <!-- ============ SITE HEADER ============ -->
     <header>
-        <div class="bar"><a href="#"><img
-                    src="https://liiwaa-osb.github.io/AUB-OSB-CMS/images/logos/AUB+OSB-Merged-Logo-white.png"
+        <div class="bar">
+            <a href="../index.html"><img src="https://liiwaa-osb.github.io/AUB-OSB-CMS/images/logos/AUB+OSB-Merged-Logo-white.png"
                     alt="AUB Olayan School of Business"></a>
-            <nav aria-label="Main">
-                <a href="#" class="cur">Home</a>
-                <a href="#">Contact Us</a>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false"
+                aria-controls="main-menu"><span></span><span></span><span></span></button>
+            <nav id="main-menu" aria-label="Main">
+                <a href="../index.html" class="cur" aria-current="page">Home</a>
+                <a href="contact-us.html">Contact Us</a>
             </nav>
         </div>
     </header>
+
+    <!-- ============ HERO: video (videos/video.mp4) + overlay + magazine logo ============ -->
     <section class="hero">
-        <div class="wrap">
-            <h1>The <br>
-                Readers Dialogue</h1>
+        <video class="hero__video" autoplay muted loop playsinline aria-hidden="true">
+            <source src="videos/video.mp4" type="video/mp4">
+        </video>
+        <div class="container hero__content">
+            <h1 class="hero__title">
+                <img class="hero__logo" src="../images/logos/AUB-OSB-Magazine-The-Readers-Dialogue-logo-white.png"
+                    alt="The Readers Dialogue">
+            </h1>
         </div>
     </section>
-    <section class="list" id="articles">
-        <div class="wrap">
+
+    <!-- ============ ARTICLES (one card per article) ============ -->
+    <section class="article-list" id="articles">
+        <div class="container">
             <div class="grid">
+                <!-- One card per article: small = eyebrow, h3 = title (editorial list), image = <slug>-Card.jpg -->
                 <a class="card" href="#" data-c="Message">
                     <div class="t" style="background-image:url('images/placeholder-grey.jpg')"></div>
-                    <div class="b"><small>Message</small>
+                    <div class="b"><small>Dean</small>
                         <h3>Message</h3>
                         <span class="m"><b>Dean Sidani</b></span>
                     </div>
                 </a>
-                <a class="card" href="#" data-c="Case Studies">
-                    <div class="t" style="background-image:url('images/placeholder-grey.jpg')"></div>
-                    <div class="b"><small>Case Studies</small>
-                        <h3>Flexible but Out of Sync: Managing a Hybrid Team Under Pressure</h3>
-                        <span class="m"><b>Dr. Nathalie Saade</b></span>
+                <a class="card" href="Flexible-but-Out-of-Sync.html" data-c="Case Studies">
+                    <div class="t" style="background-image:url('images/AUB-OSB-The-Readers-Dialogue-Flexible-but-Out-of-Sync-Card.jpg')"></div>
+                    <div class="b"><small>Flexible but Out of Sync</small>
+                        <h3>A Case in the Spotlight</h3>
+                        <span class="m"><b>Randa Salamoun</b></span>
                     </div>
                 </a>
-                <a class="card" href="destructive-leadership.html" data-c="Leadership">
-                    <div class="t" style="background-image:url('images/placeholder-grey.jpg')"></div>
-                    <div class="b"><small>Leadership</small>
-                        <h3>Destructive Leadership: The Silent Pandemic in Middle Eastern Organizations</h3>
+                <a class="card" href="Destructive-Leadership.html" data-c="Leadership">
+                    <div class="t" style="background-image:url('images/AUB-OSB-The-Readers-Dialogue-Destructive-Leadership-Card.jpg')"></div>
+                    <div class="b"><small>The Silent Pandemic in Middle Eastern Organizations</small>
+                        <h3>Destructive Leadership</h3>
                         <span class="m"><b>Salma Maroun</b></span>
                     </div>
                 </a>
                 <a class="card" href="Governance-Becomes-Strategy.html" data-c="Sustainability">
-                    <div class="t"
-                        style="background-image:url('images/AUB-OSB-The-Readers-Dialogue-Governance-Becomes-Strategy-Card.jpg')">
-                    </div>
-                    <div class="b"><small>Sustainability</small>
+                    <div class="t" style="background-image:url('images/AUB-OSB-The-Readers-Dialogue-Governance-Becomes-Strategy-Card.jpg')"></div>
+                    <div class="b"><small>Sustainability and ESG in Action</small>
                         <h3>When Governance Becomes Strategy</h3>
                         <span class="m"><b>Nada Naufal</b></span>
                     </div>
                 </a>
                 <a class="card" href="Responsible-Leadership.html" data-c="Sustainability">
-                    <div class="t"
-                        style="background-image:url('images/AUB-OSB-The-Readers-Dialogue-Responsible-Leadership-Card.jpg')">
-                    </div>
-                    <div class="b"><small>Sustainability</small>
+                    <div class="t" style="background-image:url('images/AUB-OSB-The-Readers-Dialogue-Responsible-Leadership-Card.jpg')"></div>
+                    <div class="b"><small>Sustainability in Action</small>
                         <h3>Responsible Leadership Beyond Ideal Conditions</h3>
                         <span class="m"><b>Deenah Fakhoury</b></span>
                     </div>
                 </a>
                 <a class="card" href="Execuitve-Education.html" data-c="Executive Education">
-                    <div class="t"
-                        style="background-image:url('images/AUB-OSB-The-Readers-Dialogue-Execuitve-Education-Card.jpg')">
-                    </div>
+                    <div class="t" style="background-image:url('images/AUB-OSB-The-Readers-Dialogue-Execuitve-Education-Card.jpg')"></div>
                     <div class="b"><small>Executive Education</small>
-                        <h3>Executive Education: A Business Imperative</h3>
+                        <h3>A Business Imperative</h3>
                         <span class="m"><b>Gary Saliba</b></span>
                     </div>
                 </a>
-                <a class="card" href="AI-in-the-Interview-Room.html" data-c="AI">
-                    <div class="t"
-                        style="background-image:url('images/AUB-OSB-The-Readers-Dialogue-Ai-in-the-Interview-Room-Card.jpg')">
-                    </div>
-                    <div class="b"><small>AI</small>
-                        <h3>So, Your Business Invested in AI. Did Your Leaders Learn How to Think with It?</h3>
+                <a class="card" href="Leaders-Think-With-AI.html" data-c="AI">
+                    <div class="t" style="background-image:url('images/AUB-OSB-The-Readers-Dialogue-Leaders-Think-With-AI-Card.jpg')"></div>
+                    <div class="b"><small>So, Your Business Invested in AI.</small>
+                        <h3>Did Your Leaders Learn How to Think With It?</h3>
                         <span class="m"><b>Abir Sinno</b></span>
                     </div>
                 </a>
-                <a class="card" href="#" data-c="AI">
-                    <div class="t" style="background-image:url('images/placeholder-grey.jpg')"></div>
-                    <div class="b"><small>AI</small>
-                        <h3>AI in the Interview Room: Is It the Application or the Chatbot?</h3>
+                <a class="card" href="AI-in-the-Interview-Room.html" data-c="AI">
+                    <div class="t" style="background-image:url('images/AUB-OSB-The-Readers-Dialogue-Ai-in-the-Interview-Room-Card.jpg')"></div>
+                    <div class="b"><small>AI in the Interview Room</small>
+                        <h3>Is It the Application or the Chatbot?</h3>
                         <span class="m"><b>Yousra Chebbo</b></span>
                     </div>
                 </a>
                 <a class="card" href="Global-Race.html" data-c="Finance">
-                    <div class="t"
-                        style="background-image:url('images/AUB-OSB-The-Readers-Dialogue-Global-Race-Card.jpg')"></div>
-                    <div class="b"><small>Finance</small>
-                        <h3>The Gulf Should Resist the Global Race to Weaken Bank Capital Rules</h3>
+                    <div class="t" style="background-image:url('images/AUB-OSB-The-Readers-Dialogue-Global-Race-Card.jpg')"></div>
+                    <div class="b"><small>The Gulf Should Resist the</small>
+                        <h3>Global Race to Weaken Bank Capital Rules</h3>
                         <span class="m"><b>Hussein Chokr</b></span>
                     </div>
                 </a>
                 <a class="card" href="Lebanese-Financial-Crisis.html" data-c="Finance">
-                    <div class="t"
-                        style="background-image:url('images/AUB-OSB-The-Readers-Dialogue-Lebanese-Financial-Crisis-Card.jpg')">
-                    </div>
-                    <div class="b"><small>Finance</small>
-                        <h3>Lebanon’s Financial Crisis Between Diagnosis and Accountability</h3>
+                    <div class="t" style="background-image:url('images/AUB-OSB-The-Readers-Dialogue-Lebanese-Financial-Crisis-Card.jpg')"></div>
+                    <div class="b"><small>Lebanon’s Financial Crisis</small>
+                        <h3>Between Diagnosis and Accountability</h3>
                         <span class="m"><b>Mohammad Ibrahim Fheili</b></span>
                     </div>
                 </a>
                 <a class="card" href="Rethinking-Microfinance.html" data-c="Finance">
-                    <div class="t"
-                        style="background-image:url('images/AUB-OSB-The-Readers-Dialogue-Rethinking-Microfinance-Card.jpg')">
-                    </div>
-                    <div class="b"><small>Finance</small>
+                    <div class="t" style="background-image:url('images/AUB-OSB-The-Readers-Dialogue-Rethinking-Microfinance-Card.jpg')"></div>
+                    <div class="b"><small>A Tool for Resilience, Financial Inclusion, and Business Recovery</small>
                         <h3>Rethinking Microfinance in Post-Crisis Lebanon</h3>
                         <span class="m"><b>Raghda Kawass</b></span>
                     </div>
                 </a>
-                <a class="card" href="#" data-c="Case Studies">
-                    <div class="t" style="background-image:url('images/placeholder-grey.jpg')"></div>
-                    <div class="b"><small>Case Studies</small>
-                        <h3>Beyond Survival: How L’Oréal Liban Turned Prolonged Crisis into Competitive Advantage</h3>
+                <a class="card" href="Beyond-Survival.html" data-c="Case Studies">
+                    <div class="t" style="background-image:url('images/AUB-OSB-The-Readers-Dialogue-Beyond-Survival-Card.jpg')"></div>
+                    <div class="b"><small>Beyond Survival</small>
+                        <h3>How L’Oréal Liban Turned Prolonged Crisis into Competitive Advantage</h3>
                         <span class="m"><b>Nada Khaddage Soboh</b></span>
                     </div>
                 </a>
             </div>
         </div>
     </section>
-    <footer>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="site-footer">
         <div class="footer-bottom">
             <ul class="social-links">
                 <li><a class="social-fb-icon" href="https://www.facebook.com/OSBAUB/" target="_blank" rel="noopener"
@@ -447,6 +298,10 @@
             </ul>
         </div>
     </footer>
+
+    <!-- Shared: mobile menu -->
+    <script src="js/article.js"></script>
+
 </body>
 
 </html>
