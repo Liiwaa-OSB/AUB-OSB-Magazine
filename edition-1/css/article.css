@@ -7,7 +7,7 @@
 
    TABLE OF CONTENTS
    1.  Article tokens (defaults: each page can override them)
-   2.  Base: no italics, focus outline
+   2.  
    3.  Article intro (category, title, subtitle, authors)
    4.  Cover (single banner or carousel)
    5.  Article box + sections
@@ -27,24 +27,35 @@
 
 /* ---------- 1. ARTICLE TOKENS (defaults: each page can override them) ---------- */
 :root {
-    --color-accent: var(--color-primary);    /* each article sets its own accent */
-    --color-grey-section: #dad9da;           /* background of .article-section--grey */
-    --image-overlay: rgba(0, 0, 0, 0.6);     /* darkening over .article-section--image */
+    --color-accent: var(--color-primary);
+    /* each article sets its own accent */
+    --color-grey-section: #dad9da;
+    /* background of .article-section--grey */
+    --image-overlay: rgba(0, 0, 0, 0.6);
+    /* darkening over .article-section--image */
 
     /* Typography */
-    --line-height-paragraph: 1.55;           /* overrides the 1.75 in main.css */
+    --line-height-paragraph: 1.55;
+    /* overrides the 1.75 in main.css */
     --font-size-title: clamp(2rem, 4.2vw, 3rem);
     --font-size-subtitle: 1.35rem;
-    --font-size-heading: 1.4rem;             /* h2 inside the article */
-    --font-size-subheading: 1.1rem;          /* h3 inside the article */
-    --font-size-small: 0.85rem;              /* notes + sidebar */
+    --font-size-heading: 1.4rem;
+    /* h2 inside the article */
+    --font-size-subheading: 1.1rem;
+    /* h3 inside the article */
+    --font-size-small: 0.85rem;
+    /* notes + sidebar */
 
     /* Spacing: change these to change the rhythm of every article */
-    --section-padding-y: 3.5rem;             /* space above + below each section's content */
-    --section-padding-x: 3rem;               /* inner left/right space of each section */
+    --section-padding-y: 3.5rem;
+    /* space above + below each section's content */
+    --section-padding-x: 3rem;
+    /* inner left/right space of each section */
     --paragraph-spacing: 1.1rem;
-    --heading-spacing: 1.25rem;              /* space under an h2 */
-    --heading-space-above: 2.75rem;          /* space above an h2 that follows text in the same section */
+    --heading-spacing: 1.25rem;
+    /* space under an h2 */
+    --heading-space-above: 2.75rem;
+    /* space above an h2 that follows text in the same section */
     --column-gap: 2.5rem;
 
     /* Separators */
@@ -61,13 +72,6 @@
 
 /* ---------- 2. BASE: NO ITALICS, FOCUS OUTLINE ---------- */
 /* The magazine uses no italic text anywhere */
-em,
-i,
-cite,
-blockquote {
-    font-style: normal;
-}
-
 main a:focus-visible,
 .carousel button:focus-visible,
 .related-articles a:focus-visible,
@@ -84,9 +88,12 @@ main a:focus-visible,
 }
 
 .article-intro__category {
-    margin: 0 0 1rem;
-    color: var(--color-primary);    /* brand burgundy */
+    margin: 0 0 0.5rem;
+    color: var(--color-primary);
     font-weight: 500;
+    font-size: clamp(1.6rem, 4.2vw, 2.2rem);
+    line-height: 1.1;
+    letter-spacing: 0.04em;
 }
 
 .article-intro__title {
@@ -279,7 +286,7 @@ main a:focus-visible,
 /* ---------- 7. SEPARATORS (one rule for the whole site) ---------- */
 /* A line sits exactly halfway between two white sections, lined up with the
    text edges. No line next to a coloured section: the colour change is the separator. */
-.article-section + .article-section::after {
+.article-section+.article-section::after {
     content: "";
     position: absolute;
     top: 0;
@@ -289,13 +296,13 @@ main a:focus-visible,
 }
 
 
-:is(.article-section--grey, .article-section--image, .article-section--accent) + .article-section::after,
-.article-section + :is(.article-section--grey, .article-section--image, .article-section--accent)::after {
+:is(.article-section--grey, .article-section--image, .article-section--accent)+.article-section::after,
+.article-section+ :is(.article-section--grey, .article-section--image, .article-section--accent)::after {
     content: none;
 }
 
 
-.article-section--grey + .article-section--grey::after {
+.article-section--grey+.article-section--grey::after {
     content: "";
     position: absolute;
     top: 0;
@@ -306,7 +313,7 @@ main a:focus-visible,
 
 /* Two text blocks inside one section (e.g. inside one coloured background):
    same spacing and line as between two sections */
-.text-cols + .text-cols {
+.text-cols+.text-cols {
     margin-top: var(--section-padding-y);
     padding-top: var(--section-padding-y);
     border-top: var(--separator-thickness) solid var(--separator-color);
@@ -338,7 +345,7 @@ main a:focus-visible,
     color: var(--color-text);
 }
 
-.text-cols > :last-child {
+.text-cols> :last-child {
     margin-bottom: 0;
 }
 
@@ -357,7 +364,7 @@ main a:focus-visible,
     color: var(--color-heading);
 }
 
-.text-cols * + h2 {
+.text-cols *+h2 {
     margin-top: var(--heading-space-above);
 }
 
@@ -371,9 +378,9 @@ main a:focus-visible,
     break-after: avoid;
 }
 
-.text-cols p + h3,
-.text-cols ol + h3,
-.text-cols ul + h3 {
+.text-cols p+h3,
+.text-cols ol+h3,
+.text-cols ul+h3 {
     margin-top: 1.75rem;
 }
 
@@ -655,6 +662,7 @@ main a:focus-visible,
 }
 
 @media (max-width: 700px) {
+
     .text-cols--2,
     .text-cols--3 {
         column-count: 1;

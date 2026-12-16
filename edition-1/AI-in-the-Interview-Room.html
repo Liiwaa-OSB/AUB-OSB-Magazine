@@ -32,16 +32,7 @@
         .pull-quote {
             position: relative;
             margin: 0;
-            padding-left: 3.5rem;
-        }
-
-        .pull-quote::before {
-            content: "\201C";
-            position: absolute;
-            left: 0;
-            top: -0.5rem;
-            font: 700 4rem/1 Georgia, serif;
-            color: var(--color-accent);
+            text-align: center;
         }
 
         .pull-quote blockquote {
@@ -50,6 +41,14 @@
             line-height: 1.45;
             font-weight: 500;
             color: var(--color-heading);
+        }
+
+        .pull-quote blockquote::before {
+            content: "\201C";
+            margin-right: 0.4rem;
+            font: 700 2.5rem/0 Georgia, serif;
+            vertical-align: -0.4em;
+            color: var(--color-accent);
         }
 
         .pull-quote blockquote::after {
@@ -63,12 +62,6 @@
         .pull-quote figcaption {
             margin-top: 0.75rem;
         }
-
-        @media (max-width: 860px) {
-            .pull-quote {
-                padding-left: 2.5rem;
-            }
-        }
     </style>
 </head>
 
@@ -77,7 +70,8 @@
     <!-- ============ SITE HEADER ============ -->
     <header>
         <div class="bar">
-            <a href="../index.html"><img src="https://liiwaa-osb.github.io/AUB-OSB-CMS/images/logos/AUB+OSB-Merged-Logo-white.png"
+            <a href="../index.html"><img
+                    src="https://liiwaa-osb.github.io/AUB-OSB-CMS/images/logos/AUB+OSB-Merged-Logo-white.png"
                     alt="AUB Olayan School of Business"></a>
             <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false"
                 aria-controls="main-menu"><span></span><span></span><span></span></button>
@@ -91,7 +85,7 @@
 
     <!-- ============ ARTICLE INTRO: category, title (H1), subtitle, authors ============ -->
     <section class="container article-intro">
-        <p class="article-intro__category">AI in the Interview Room</p>
+        <p class="article-intro__category">AI in the Interview Room.</p>
         <h1 class="article-intro__title">Is It the Application Or the Chatbot?</h1>
         <div class="article-intro__authors">
             <p class="author">
@@ -105,9 +99,15 @@
     <div class="container article-cover">
         <div class="cover carousel" aria-roledescription="carousel" aria-label="Article images">
             <div class="carousel__track">
-                <div class="carousel__slide" style="background-image: url('images/AUB-OSB-The-Readers-Dialogue-Ai-in-the-Interview-Room-Banner-1.jpg')"></div>
-                <div class="carousel__slide" style="background-image: url('images/AUB-OSB-The-Readers-Dialogue-Ai-in-the-Interview-Room-Banner-2.jpg')"></div>
-                <div class="carousel__slide" style="background-image: url('images/AUB-OSB-The-Readers-Dialogue-Ai-in-the-Interview-Room-Banner-3.jpg')"></div>
+                <div class="carousel__slide"
+                    style="background-image: url('images/AUB-OSB-The-Readers-Dialogue-Ai-in-the-Interview-Room-Banner-1.jpg')">
+                </div>
+                <div class="carousel__slide"
+                    style="background-image: url('images/AUB-OSB-The-Readers-Dialogue-Ai-in-the-Interview-Room-Banner-2.jpg')">
+                </div>
+                <div class="carousel__slide"
+                    style="background-image: url('images/AUB-OSB-The-Readers-Dialogue-Ai-in-the-Interview-Room-Banner-3.jpg')">
+                </div>
             </div>
         </div>
     </div>
@@ -128,11 +128,11 @@
                         distrust, damages the candidate’s experience, and overlooks the real challenge.</p>
                     <p>The smarter strategy is to stop focusing on AI detection and redesign interviews to reduce
                         reliance on AI.</p>
-                    <p>This shift is already evident in the data. According to PwC's 2026 Global AI Jobs Barometer
-                        report, entry-level roles highly exposed to AI are now seven times more likely to demand
-                        traditionally senior skills, “human-intensive” skills such as leadership, creativity, and
-                        face-to-face interaction, qualities that are difficult to demonstrate through rehearsed,
-                        AI-assisted interview responses.</p>
+                    <p><em>This shift is already evident in the data. According to PwC's 2026 Global AI Jobs Barometer
+                            report, entry-level roles highly exposed to AI are now seven times more likely to demand
+                            traditionally senior skills, “human-intensive” skills such as leadership, creativity, and
+                            face-to-face interaction, qualities that are difficult to demonstrate through rehearsed,
+                            AI-assisted interview responses.</em></p>
                 </div>
             </section>
 
@@ -149,12 +149,12 @@
                         candidates handle ambiguity, understand others, and collaborate under pressure. Precisely
                         those skills that AI cannot replicate. And they are precisely the skills that most
                         interviews do not evaluate.</p>
-                    <p>Findings from Boston Consulting Group's 2025 AI at Work survey provide further support for
-                        this pattern. Although AI has become widespread among employees, with most now using it
-                        regularly, concerns persist about insufficient oversight, ambiguous accountability, and
-                        potential bias in consequential decisions, including recruitment. This highlights how the
-                        deployment of technology can outpace the institutional processes needed to govern it
-                        effectively.</p>
+                    <p><em>Findings from Boston Consulting Group's 2025 AI at Work survey provide further support for
+                            this pattern. Although AI has become widespread among employees, with most now using it
+                            regularly, concerns persist about insufficient oversight, ambiguous accountability, and
+                            potential bias in consequential decisions, including recruitment. This highlights how the
+                            deployment of technology can outpace the institutional processes needed to govern it
+                            effectively.</em></p>
                 </div>
             </section>
 
@@ -234,9 +234,8 @@
                     <figcaption>BCG, on responsible AI use in hiring</figcaption>
                 </figure>
             </section>
+            <section class="article-section">
 
-            <!-- Image section: Banner-3 + dark overlay (What to Do Differently -> The Bottom Line) -->
-            <section class="article-section article-section--image" style="background-image: url('images/AUB-OSB-The-Readers-Dialogue-Ai-in-the-Interview-Room-Banner-3.jpg'); --image-overlay: rgba(0, 0, 0, 0.75)">
                 <div class="text-cols text-cols--1">
                     <h2>What to Do Differently Starting Now</h2>
                     <p>You do not need to design your whole hiring process to make it AI-resilient. A few
@@ -255,6 +254,12 @@
                     <p>How often do they use it? Include use cases and frequency. This reflects their judgment
                         rather than their technical skills.</p>
                 </div>
+            </section>
+
+            <!-- Image section: Banner-3 + dark overlay (What to Do Differently -> The Bottom Line) -->
+            <section class="article-section article-section--image"
+                style="background-image: url('images/AUB-OSB-The-Readers-Dialogue-Ai-in-the-Interview-Room-Banner-3.jpg'); --image-overlay: rgba(0, 0, 0, 0.75)">
+
                 <div class="text-cols text-cols--1">
                     <h2>The Bottom Line</h2>
                     <p>The reality is that the candidates are going to use AI in your interview process. The
@@ -275,21 +280,24 @@
                 <h2 class="note-card__title">References</h2>
                 <ol>
                     <li>Boston Consulting Group. (2025). AI at work: Momentum builds, but gaps remain. <a
-                        href="https://www.bcg.com/publications/2025/ai-at-work-momentum-builds-but-gaps-remain"
-                        rel="noopener"
-                        target="_blank">https://www.bcg.com/publications/2025/ai-at-work-momentum-builds-but-gaps-remain</a></li>
+                            href="https://www.bcg.com/publications/2025/ai-at-work-momentum-builds-but-gaps-remain"
+                            rel="noopener"
+                            target="_blank">https://www.bcg.com/publications/2025/ai-at-work-momentum-builds-but-gaps-remain</a>
+                    </li>
                     <li>Boston Consulting Group. (2026). AI will reshape more jobs than it replaces. <a
-                        href="https://www.bcg.com/publications/2026/ai-will-reshape-more-jobs-than-it-replaces"
-                        rel="noopener"
-                        target="_blank">https://www.bcg.com/publications/2026/ai-will-reshape-more-jobs-than-it-replaces</a></li>
+                            href="https://www.bcg.com/publications/2026/ai-will-reshape-more-jobs-than-it-replaces"
+                            rel="noopener"
+                            target="_blank">https://www.bcg.com/publications/2026/ai-will-reshape-more-jobs-than-it-replaces</a>
+                    </li>
                     <li>Boston Consulting Group. Careers in AI at BCG. <a
-                        href="https://careers.bcg.com/global/en/careers-in-ai" rel="noopener"
-                        target="_blank">https://careers.bcg.com/global/en/careers-in-ai</a></li>
+                            href="https://careers.bcg.com/global/en/careers-in-ai" rel="noopener"
+                            target="_blank">https://careers.bcg.com/global/en/careers-in-ai</a></li>
                     <li>PwC. (2026). AI reshapes global labour market into two distinct paths, rewarding human
                         skills: PwC 2026 Global AI Jobs Barometer. <a
-                        href="https://www.pwc.com/gx/en/news-room/press-releases/2026/pwc-2026-ai-jobs-barometer.html"
-                        rel="noopener"
-                        target="_blank">https://www.pwc.com/gx/en/news-room/press-releases/2026/pwc-2026-ai-jobs-barometer.html</a></li>
+                            href="https://www.pwc.com/gx/en/news-room/press-releases/2026/pwc-2026-ai-jobs-barometer.html"
+                            rel="noopener"
+                            target="_blank">https://www.pwc.com/gx/en/news-room/press-releases/2026/pwc-2026-ai-jobs-barometer.html</a>
+                    </li>
                 </ol>
             </section>
         </div>
@@ -301,7 +309,9 @@
             <h2 class="related-articles__title">You Might Be Interested In</h2>
             <div class="related-articles__grid">
                 <a class="article-card" href="Leaders-Think-With-AI.html">
-                    <div class="article-card__image" style="background-image: url('images/AUB-OSB-The-Readers-Dialogue-Leaders-Think-With-AI-Card.jpg')"></div>
+                    <div class="article-card__image"
+                        style="background-image: url('images/AUB-OSB-The-Readers-Dialogue-Leaders-Think-With-AI-Card.jpg')">
+                    </div>
                     <div class="article-card__body">
                         <small class="article-card__eyebrow">Think</small>
                         <h3 class="article-card__title">Did Your Leaders Learn How to Think With It?</h3>
@@ -309,15 +319,19 @@
                     </div>
                 </a>
                 <a class="article-card" href="Flexible-but-Out-of-Sync.html">
-                    <div class="article-card__image" style="background-image: url('images/AUB-OSB-The-Readers-Dialogue-Flexible-but-Out-of-Sync-Card.jpg')"></div>
+                    <div class="article-card__image"
+                        style="background-image: url('images/AUB-OSB-The-Readers-Dialogue-Flexible-but-Out-of-Sync-Card.jpg')">
+                    </div>
                     <div class="article-card__body">
                         <small class="article-card__eyebrow">Flexible but Out of Sync</small>
                         <h3 class="article-card__title">Managing a Hybrid Team Under Pressure</h3>
                         <span class="article-card__author"><b>Dr. Nathalie Saade</b></span>
                     </div>
                 </a>
-                <a class="article-card" href="Execuitve-Education.html">
-                    <div class="article-card__image" style="background-image: url('images/AUB-OSB-The-Readers-Dialogue-Execuitve-Education-Card.jpg')"></div>
+                <a class="article-card" href="Executive-Education.html">
+                    <div class="article-card__image"
+                        style="background-image: url('images/AUB-OSB-The-Readers-Dialogue-Executive-Education-Card.jpg')">
+                    </div>
                     <div class="article-card__body">
                         <small class="article-card__eyebrow">Executive Education</small>
                         <h3 class="article-card__title">A Business Imperative</h3>
@@ -329,10 +343,12 @@
     </section>
 
     <!-- ============ STICKY DOWNLOAD BUTTON (opens the PDF in a new tab) ============ -->
-    <a class="download-button" href="articles/AUB-OSB-The-Readers-Dialogue-Ai-in-the-Interview-Room.pdf" target="_blank" rel="noopener"
-        aria-label="Download article (PDF, opens in a new tab)">
+    <a class="download-button" href="articles/The-Readers-Dialogue-Ai-in-the-Interview-Room.pdf" target="_blank"
+        rel="noopener" aria-label="Download article (PDF, opens in a new tab)">
         <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M7 5.222V0h2v5.193l1.107-1.107L11.52 5.5 7.986 9.036 4.45 5.5l1.414-1.414L7 5.222zM16 11v5H0v-5h2v3h12v-3h2z"></path>
+            <path
+                d="M7 5.222V0h2v5.193l1.107-1.107L11.52 5.5 7.986 9.036 4.45 5.5l1.414-1.414L7 5.222zM16 11v5H0v-5h2v3h12v-3h2z">
+            </path>
         </svg>
         <span>Download Article</span>
     </a>

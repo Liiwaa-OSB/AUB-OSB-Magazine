@@ -20,7 +20,7 @@
     --gradient-primary: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
 
     /* Text + surfaces */
-    --color-heading: #0f0f14;
+    --color-heading: #3e3e4a;
     --color-text: #3e3e4a;
     --color-page-background: #ffffff;
     --color-surface-cool: #f4f4f8;
@@ -73,6 +73,7 @@ body {
     line-height: var(--line-height-paragraph);
     color: var(--color-text);
     background: var(--color-surface-cool);
+    text-wrap: pretty;
 }
 
 .container {
