@@ -21,6 +21,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>[CATEGORY] - [ARTICLE TITLE]</title>
 
+    <link rel="icon" href="../images/logos/favicon.ico" type="image/x-icon">
+
     <!-- Shared: brand tokens, base, header (menu), footer -->
     <link rel="stylesheet" href="../css/main.css">
     <!-- Shared: the common article design (edition-1) -->
@@ -31,7 +33,8 @@
     <style>
         /* ---------- ARTICLE TOKENS ---------- */
         :root {
-            --color-accent: #325199;    /* [ACCENT COLOUR]: yellow #fcb216 or blue #325199 */
+            --color-accent: #325199;
+            /* [ACCENT COLOUR]: yellow #fcb216 or blue #325199 */
         }
 
         /* ---------- UNIQUE: [describe any design only this article has] ---------- */
@@ -43,7 +46,8 @@
     <!-- ============ SITE HEADER ============ -->
     <header>
         <div class="bar">
-            <a href="../index.html"><img src="https://liiwaa-osb.github.io/AUB-OSB-CMS/images/logos/AUB+OSB-Merged-Logo-white.png"
+            <a href="../index.html"><img
+                    src="https://liiwaa-osb.github.io/AUB-OSB-CMS/images/logos/AUB+OSB-Merged-Logo-white.png"
                     alt="AUB Olayan School of Business"></a>
             <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false"
                 aria-controls="main-menu"><span></span><span></span><span></span></button>
@@ -76,8 +80,10 @@
     <div class="container article-cover">
         <div class="cover carousel" aria-roledescription="carousel" aria-label="Article images">
             <div class="carousel__track">
-                <div class="carousel__slide" style="background-image: url('images/AUB-OSB-The-Readers-Dialogue-[SLUG]-Banner-1.jpg')"></div>
-                <div class="carousel__slide" style="background-image: url('images/AUB-OSB-The-Readers-Dialogue-[SLUG]-Banner-2.jpg')"></div>
+                <div class="carousel__slide"
+                    style="background-image: url('images/AUB-OSB-The-Readers-Dialogue-[SLUG]-Banner-1.jpg')"></div>
+                <div class="carousel__slide"
+                    style="background-image: url('images/AUB-OSB-The-Readers-Dialogue-[SLUG]-Banner-2.jpg')"></div>
             </div>
         </div>
     </div>
@@ -142,7 +148,9 @@
             <h2 class="related-articles__title">You Might Be Interested In</h2>
             <div class="related-articles__grid">
                 <a class="article-card" href="[OTHER-PAGE].html">
-                    <div class="article-card__image" style="background-image: url('images/AUB-OSB-The-Readers-Dialogue-[OTHER-SLUG]-Card.jpg')"></div>
+                    <div class="article-card__image"
+                        style="background-image: url('images/AUB-OSB-The-Readers-Dialogue-[OTHER-SLUG]-Card.jpg')">
+                    </div>
                     <div class="article-card__body">
                         <small class="article-card__eyebrow">[EYEBROW]</small>
                         <h3 class="article-card__title">[TITLE]</h3>
@@ -157,7 +165,9 @@
     <a class="download-button" href="articles/The-Readers-Dialogue-[SLUG].pdf" target="_blank" rel="noopener"
         aria-label="Download article (PDF, opens in a new tab)">
         <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M7 5.222V0h2v5.193l1.107-1.107L11.52 5.5 7.986 9.036 4.45 5.5l1.414-1.414L7 5.222zM16 11v5H0v-5h2v3h12v-3h2z"></path>
+            <path
+                d="M7 5.222V0h2v5.193l1.107-1.107L11.52 5.5 7.986 9.036 4.45 5.5l1.414-1.414L7 5.222zM16 11v5H0v-5h2v3h12v-3h2z">
+            </path>
         </svg>
         <span>Download Article</span>
     </a>
