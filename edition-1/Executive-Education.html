@@ -50,6 +50,15 @@
             column-span: all;
             margin-bottom: var(--heading-spacing);
         }
+
+        /* ---------- UNIQUE: image break between sections (full width of the article box) ---------- */
+        .image-break {
+            position: relative;
+            height: clamp(220px, 30vw, 380px);
+            background-color: #0f0f14;
+            background-position: center;
+            background-size: cover;
+        }
     </style>
 </head>
 
@@ -96,9 +105,6 @@
                 <div class="carousel__slide"
                     style="background-image: url('images/AUB-OSB-The-Readers-Dialogue-Executive-Education-Banner-3.jpg')">
                 </div>
-                <div class="carousel__slide"
-                    style="background-image: url('images/AUB-OSB-The-Readers-Dialogue-Executive-Education-Banner-4.jpg')">
-                </div>
             </div>
         </div>
     </div>
@@ -110,9 +116,9 @@
             <!-- Opening paragraph -->
             <section class="article-section">
                 <div class="text-cols text-cols--1">
-                    <p class="article-lead">Despite the recent and growing challenges in the MENA region, can
+                    <p class="article-lead"><em>Despite the recent and growing challenges in the MENA region, can
                         top-level managers overlook their needs for upskilling? Can they clearly link learning
-                        programs to their organizational objectives?</p>
+                        programs to their organizational objectives?</em></p>
                 </div>
             </section>
 
@@ -159,6 +165,10 @@
                         others.</p>
                 </div>
             </section>
+
+            <!-- Image break (decorative) -->
+            <div class="image-break" role="presentation"
+                style="background-image: url('images/AUB-OSB-The-Readers-Dialogue-Executive-Education-Banner-4.jpg')"></div>
 
             <section class="article-section">
                 <div class="text-cols text-cols--2">
