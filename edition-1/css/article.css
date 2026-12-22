@@ -535,7 +535,7 @@ main a:focus-visible,
 
 
 /* ---------- 11. STICKY DOWNLOAD BUTTON ---------- */
-/* Opens the article PDF in a new tab: articles/<banner name without -Banner-N.jpg>.pdf */
+/* Opens the article PDF in a new tab: <banner name without -Banner-N.jpg>.pdf */
 .download-button {
     position: fixed;
     z-index: 30;
